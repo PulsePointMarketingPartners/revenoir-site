@@ -1,116 +1,313 @@
-import asyncio
-from contextlib import suppress
-from fastapi import FastAPI, APIRouter, Query
-from dotenv import load_dotenv
-from starlette.middleware.cors import CORSMiddleware
-from motor.motor_asyncio import AsyncIOMotorClient
-from pymongo import ASCENDING, DESCENDING, IndexModel
-import os
-import logging
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
-from typing import List
-import uuid
-from datetime import datetime, timezone
-
+from dotenv import load_dotenv
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
+import os
+import uuid
+import logging
+from datetime import datetime, timezone, timedelta, date
+from typing import Literal, Optional
+
+import bcrypt
+import jwt
+from fastapi import FastAPI, APIRouter, HTTPException, Request, Response, Depends
+from starlette.middleware.cors import CORSMiddleware
+from motor.motor_asyncio import AsyncIOMotorClient
+from pydantic import BaseModel, EmailStr, Field, field_validator
+
+from emailer import send_email, render_notification
+
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
+
+client = AsyncIOMotorClient(os.environ['MONGO_URL'])
 db = client[os.environ['DB_NAME']]
+OWNER_EMAIL = os.environ['OWNER_EMAIL']
+JWT_SECRET = os.environ['JWT_SECRET']
+JWT_ALG = "HS256"
 
-# One entry per collection: every field a route filters, sorts or dedupes on. Add the index in the same edit as the query.
-INDEXES: dict[str, list[IndexModel]] = {
-    "status_checks": [
-        IndexModel([("id", ASCENDING)], name="id", unique=True),
-        IndexModel([("timestamp", DESCENDING)], name="timestamp_desc"),
-    ],
-}
-
-
-async def ensure_indexes() -> None:
-    for collection, models in INDEXES.items():
-        for model in models:  # one at a time so a bad spec skips only itself
-            try:
-                await db[collection].create_indexes([model])
-            except Exception as exc:  # never block boot on an index; the log line names what to fix
-                logging.getLogger(__name__).error("ensure_indexes(%s.%s): %s", collection, model.document["name"], exc)
-
-# Create the main app without a prefix
 app = FastAPI()
-
-# Create a router with the /api prefix
-api_router = APIRouter(prefix="/api")
+api = APIRouter(prefix="/api")
 
 
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+def now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
 
-# Add your routes to the router instead of directly to app
-@api_router.get("/")
+def new_id() -> str:
+    return str(uuid.uuid4())
+
+
+# ---------- auth ----------
+def hash_password(p: str) -> str:
+    return bcrypt.hashpw(p.encode(), bcrypt.gensalt()).decode()
+
+
+def verify_password(p: str, h: str) -> bool:
+    return bcrypt.checkpw(p.encode(), h.encode())
+
+
+def make_token(user_id: str, email: str) -> str:
+    payload = {"sub": user_id, "email": email, "type": "access",
+               "exp": datetime.now(timezone.utc) + timedelta(hours=12)}
+    return jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALG)
+
+
+async def current_admin(request: Request) -> dict:
+    token = request.cookies.get("access_token")
+    auth = request.headers.get("Authorization", "")
+    if auth.startswith("Bearer "):
+        token = auth[7:]
+    if not token:
+        raise HTTPException(401, "Not authenticated")
+    try:
+        payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALG])
+    except jwt.ExpiredSignatureError:
+        raise HTTPException(401, "Session expired")
+    except jwt.InvalidTokenError:
+        raise HTTPException(401, "Invalid token")
+    user = await db.users.find_one({"id": payload["sub"]}, {"_id": 0, "password_hash": 0})
+    if not user or user.get("role") != "admin":
+        raise HTTPException(401, "Not authorized")
+    return user
+
+
+class LoginIn(BaseModel):
+    email: EmailStr
+    password: str
+
+
+@api.post("/auth/login")
+async def login(body: LoginIn, request: Request, response: Response):
+    email = body.email.lower()
+    ident = f"{request.client.host if request.client else 'x'}:{email}"
+    att = await db.login_attempts.find_one({"identifier": ident}, {"_id": 0})
+    if att and att.get("count", 0) >= 5 and att.get("locked_until", "") > now_iso():
+        raise HTTPException(429, "Too many attempts. Try again in 15 minutes.")
+    user = await db.users.find_one({"email": email}, {"_id": 0})
+    if not user or not verify_password(body.password, user["password_hash"]):
+        count = (att or {}).get("count", 0) + 1
+        await db.login_attempts.update_one(
+            {"identifier": ident},
+            {"$set": {"count": count, "locked_until": (datetime.now(timezone.utc) + timedelta(minutes=15)).isoformat()}},
+            upsert=True)
+        raise HTTPException(401, "Invalid email or password")
+    await db.login_attempts.delete_many({"identifier": ident})
+    token = make_token(user["id"], email)
+    response.set_cookie("access_token", token, httponly=True, secure=True, samesite="none", max_age=43200, path="/")
+    return {"token": token, "user": {"id": user["id"], "email": email, "name": user.get("name"), "role": user["role"]}}
+
+
+@api.post("/auth/logout")
+async def logout(response: Response):
+    response.delete_cookie("access_token", path="/")
+    return {"ok": True}
+
+
+@api.get("/auth/me")
+async def me(user=Depends(current_admin)):
+    return user
+
+
+# ---------- reservations ----------
+class ReservationIn(BaseModel):
+    first_name: str = Field(min_length=1, max_length=80)
+    last_name: str = Field(min_length=1, max_length=80)
+    email: EmailStr
+    phone: str = Field(default="", max_length=40)
+    check_in: date
+    check_out: date
+    guests: int = Field(ge=1, le=8)
+    message: str = Field(default="", max_length=2000)
+
+    @field_validator("check_out")
+    @classmethod
+    def after_in(cls, v, info):
+        ci = info.data.get("check_in")
+        if ci and v <= ci:
+            raise ValueError("Check-out must be after check-in")
+        return v
+
+
+@api.post("/reservations")
+async def create_reservation(body: ReservationIn):
+    doc = body.model_dump()
+    doc.update(id=new_id(), check_in=body.check_in.isoformat(), check_out=body.check_out.isoformat(),
+               status="pending", created_at=now_iso())
+    nights = (body.check_out - body.check_in).days
+    html = render_notification("New reservation request", [
+        ("Guest", f"{body.first_name} {body.last_name}"), ("Email", body.email), ("Phone", body.phone),
+        ("Arrival", doc["check_in"]), ("Departure", doc["check_out"]), ("Nights", nights),
+        ("Guests", body.guests), ("Message", body.message)])
+    email_id = await send_email(to=OWNER_EMAIL, subject=f"Reservation request — {body.first_name} {body.last_name}", html=html)
+    doc["email_sent"] = bool(email_id)
+    await db.reservations.insert_one(doc)
+    doc.pop("_id", None)
+    return {"id": doc["id"], "status": "pending", "email_sent": doc["email_sent"]}
+
+
+@api.get("/admin/reservations")
+async def list_reservations(user=Depends(current_admin)):
+    return await db.reservations.find({}, {"_id": 0}).sort("created_at", -1).to_list(500)
+
+
+class StatusIn(BaseModel):
+    status: Literal["pending", "confirmed", "archived"]
+
+
+@api.patch("/admin/reservations/{rid}")
+async def set_reservation_status(rid: str, body: StatusIn, user=Depends(current_admin)):
+    r = await db.reservations.update_one({"id": rid}, {"$set": {"status": body.status}})
+    if not r.matched_count:
+        raise HTTPException(404, "Not found")
+    return {"id": rid, "status": body.status}
+
+
+# ---------- contact ----------
+class ContactIn(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    email: EmailStr
+    message: str = Field(min_length=1, max_length=3000)
+
+
+@api.post("/contact")
+async def create_contact(body: ContactIn):
+    doc = body.model_dump()
+    doc.update(id=new_id(), created_at=now_iso(), read=False)
+    html = render_notification("New message from your website", [
+        ("Name", body.name), ("Email", body.email), ("Message", body.message)])
+    doc["email_sent"] = bool(await send_email(to=OWNER_EMAIL, subject=f"Website message — {body.name}", html=html))
+    await db.contacts.insert_one(doc)
+    return {"id": doc["id"], "email_sent": doc["email_sent"]}
+
+
+@api.get("/admin/contacts")
+async def list_contacts(user=Depends(current_admin)):
+    return await db.contacts.find({}, {"_id": 0}).sort("created_at", -1).to_list(500)
+
+
+@api.delete("/admin/contacts/{cid}")
+async def delete_contact(cid: str, user=Depends(current_admin)):
+    await db.contacts.delete_one({"id": cid})
+    return {"ok": True}
+
+
+# ---------- availability ----------
+class BlockIn(BaseModel):
+    start: date
+    end: date
+    note: str = Field(default="", max_length=120)
+
+    @field_validator("end")
+    @classmethod
+    def after_start(cls, v, info):
+        s = info.data.get("start")
+        if s and v < s:
+            raise ValueError("End must be on or after start")
+        return v
+
+
+@api.get("/availability")
+async def availability():
+    rows = await db.blocked_dates.find({}, {"_id": 0, "note": 0}).sort("start", 1).to_list(500)
+    return rows
+
+
+@api.get("/admin/availability")
+async def admin_availability(user=Depends(current_admin)):
+    return await db.blocked_dates.find({}, {"_id": 0}).sort("start", 1).to_list(500)
+
+
+@api.post("/admin/availability")
+async def add_block(body: BlockIn, user=Depends(current_admin)):
+    doc = {"id": new_id(), "start": body.start.isoformat(), "end": body.end.isoformat(),
+           "note": body.note, "created_at": now_iso()}
+    await db.blocked_dates.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
+
+
+@api.delete("/admin/availability/{bid}")
+async def delete_block(bid: str, user=Depends(current_admin)):
+    await db.blocked_dates.delete_one({"id": bid})
+    return {"ok": True}
+
+
+# ---------- reviews ----------
+class ReviewIn(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+    location: str = Field(default="", max_length=80)
+    stay: str = Field(default="", max_length=40)
+    rating: int = Field(ge=1, le=5)
+    text: str = Field(min_length=10, max_length=2000)
+
+
+@api.post("/reviews")
+async def create_review(body: ReviewIn):
+    doc = body.model_dump()
+    doc.update(id=new_id(), approved=False, created_at=now_iso())
+    await db.reviews.insert_one(doc)
+    return {"id": doc["id"], "approved": False}
+
+
+@api.get("/reviews")
+async def list_reviews():
+    return await db.reviews.find({"approved": True}, {"_id": 0}).sort("created_at", -1).to_list(200)
+
+
+@api.get("/admin/reviews")
+async def admin_reviews(user=Depends(current_admin)):
+    return await db.reviews.find({}, {"_id": 0}).sort("created_at", -1).to_list(500)
+
+
+class ApproveIn(BaseModel):
+    approved: bool
+
+
+@api.patch("/admin/reviews/{rid}")
+async def approve_review(rid: str, body: ApproveIn, user=Depends(current_admin)):
+    await db.reviews.update_one({"id": rid}, {"$set": {"approved": body.approved}})
+    return {"id": rid, "approved": body.approved}
+
+
+@api.delete("/admin/reviews/{rid}")
+async def delete_review(rid: str, user=Depends(current_admin)):
+    await db.reviews.delete_one({"id": rid})
+    return {"ok": True}
+
+
+@api.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Villa Rêve Noir API"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks(limit: int = Query(20, ge=1, le=100)):
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).sort("timestamp", -1).limit(limit).to_list(limit)
-    
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
-    return status_checks
-
-# Include the router in the main app
-app.include_router(api_router)
-
+app.include_router(api)
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
+    allow_origins=os.environ['CORS_ORIGINS'].split(','),
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
 
 @app.on_event("startup")
-async def start_index_build():
-    app.state.index_task = asyncio.create_task(ensure_indexes())  # background: a big index build must not block boot
+async def startup():
+    await db.users.create_index("email", unique=True)
+    await db.login_attempts.create_index("identifier")
+    for c in ("reservations", "contacts", "reviews", "blocked_dates"):
+        await db[c].create_index("id", unique=True)
+    await db.reservations.create_index("created_at")
+    await db.reviews.create_index([("approved", 1), ("created_at", -1)])
+    admin_email = os.environ['ADMIN_EMAIL'].lower()
+    if not await db.users.find_one({"email": admin_email}):
+        await db.users.insert_one({"id": new_id(), "email": admin_email, "name": "Villa Admin", "role": "admin",
+                                   "password_hash": hash_password(os.environ['ADMIN_PASSWORD']),
+                                   "created_at": now_iso()})
+
 
 @app.on_event("shutdown")
-async def shutdown_db_client():
-    app.state.index_task.cancel()  # stop a build still running before its client closes
-    with suppress(asyncio.CancelledError):
-        await app.state.index_task
+async def shutdown():
     client.close()

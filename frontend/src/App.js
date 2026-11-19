@@ -1,55 +1,57 @@
-import { useEffect } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { Toaster } from "sonner";
+import { Nav } from "./components/Nav";
+import { Footer } from "./components/Footer";
+import { SmoothScroll } from "./components/SmoothScroll";
+import { ReserveProvider } from "./components/ReserveProvider";
+import { AuthProvider } from "./components/AuthProvider";
+import { Preloader } from "./components/Preloader";
+import Home from "./pages/Home";
+import Gallery from "./pages/Gallery";
+import Rates from "./pages/Rates";
+import Reviews from "./pages/Reviews";
+import { Blog, BlogPost } from "./pages/Blog";
+import Contact from "./pages/Contact";
+import AdminLogin from "./pages/AdminLogin";
+import Admin from "./pages/Admin";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
+const Shell = () => {
+  const { pathname } = useLocation();
+  const isAdmin = pathname.startsWith("/admin");
   return (
-    // The marker attribute below lets the platform probe detect the stock splash — remove it with this page
-    <div data-emergent-splash>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
+    <>
+      <SmoothScroll />
+      <Nav />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/gallery" element={<Gallery />} />
+        <Route path="/rates" element={<Rates />} />
+        <Route path="/reviews" element={<Reviews />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:slug" element={<BlogPost />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route path="/admin" element={<Admin />} />
+        <Route path="*" element={<Home />} />
+      </Routes>
+      {!isAdmin && <Footer />}
+    </>
   );
 };
 
 function App() {
   return (
-    <div className="App">
+    <div className="App grain">
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
+        <AuthProvider>
+          <ReserveProvider>
+            <Preloader />
+            <Shell />
+          </ReserveProvider>
+        </AuthProvider>
       </BrowserRouter>
+      <Toaster theme="dark" position="bottom-center" toastOptions={{ style: { background: "#131518", border: "1px solid rgba(236,226,208,0.15)", color: "#ece2d0", borderRadius: 0 } }} />
     </div>
   );
 }

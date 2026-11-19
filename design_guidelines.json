@@ -1,0 +1,240 @@
+{
+  "project_meta": {
+    "name": "Villa Rêve Noir — Anguilla",
+    "tagline": "Private 4-Bedroom Oceanfront Sanctuary, Black Garden, Anguilla",
+    "theme_archetype": "ARCHETYPE 5: LUXURY & ARCHETYPE 4: SWISS CONTRAST (Noir Minimalism Meets Caribbean Turquoise)",
+    "tone": "Ultra-exclusive, serene, cinematic, architectural, tactile",
+    "app_type": "luxury_marketing_site_with_admin_hybrid",
+    "target_audience": "Ultra-high-net-worth travelers, celebrity getaways, multi-generational family retreats, luxury concierge brokers",
+    "year_built": 2024,
+    "location": "Black Garden, Anguilla, British West Indies",
+    "villa_spec": {
+      "square_footage": "7,000 sq.ft. (approx. 650 m² interior & exterior living)",
+      "bedrooms": 4,
+      "bathrooms": "5.5 (all en-suite, primary with dual his-and-hers en-suites)",
+      "max_guests": 8,
+      "pool": "Private infinity pool + integrated heating jacuzzi facing the ocean",
+      "staff": "Dedicated Villa Manager, Daily Housekeeping, On-Call Private Chef, Butler & Concierge, 24/7 Security"
+    }
+  },
+  "typography": {
+    "heading_font": "Playfair Display, Cormorant Garamond, serif",
+    "body_font": "IBM Plex Sans, -apple-system, sans-serif",
+    "mono_font": "JetBrains Mono, monospace",
+    "rules": {
+      "H1": "text-4xl sm:text-5xl lg:text-6xl font-serif tracking-tight font-normal text-stone-100",
+      "H2": "text-2xl sm:text-3xl lg:text-4xl font-serif tracking-tight text-stone-100",
+      "H3": "text-xl sm:text-2xl font-serif text-stone-200",
+      "H4": "text-lg sm:text-xl font-medium tracking-wide text-stone-200",
+      "body": "text-base leading-relaxed text-stone-300 font-sans",
+      "eyebrow_label": "text-xs tracking-[0.25em] uppercase font-mono text-amber-200/80 font-medium",
+      "anti_patterns": "DO NOT use Inter or generic sans for headings. Headings MUST be Cormorant Garamond / Playfair Display. Max H1 size is text-6xl. Hierarchy jump never exceeds 2 steps."
+    }
+  },
+  "colors": {
+    "palette": {
+      "obsidian_noir": "#0B0C0E",
+      "obsidian_card": "#131518",
+      "obsidian_elevated": "#1A1D22",
+      "obsidian_border": "rgba(255, 255, 255, 0.08)",
+      "obsidian_border_hover": "rgba(230, 201, 168, 0.35)",
+      "caribbean_azure": "#20B2AA",
+      "sand_gold": "#E6C9A8",
+      "sand_gold_muted": "rgba(230, 201, 168, 0.15)",
+      "stone_white": "#F7F6F3",
+      "stone_muted": "#9A9DA4",
+      "emerald_ocean": "#0F383D"
+    },
+    "surface_strategy": {
+      "header": "Crystal glassmorphism: backdrop-blur-xl bg-[#0B0C0E]/80 border-b border-white/10 z-50 fixed top-0 w-full",
+      "cards": "Subtle deep charcoal #131518 with 1px border border-white/10 hover:border-amber-200/30 transition-all duration-300",
+      "modals": "Heavy backdrop-blur-2xl bg-[#0B0C0E]/90 border border-white/15 shadow-2xl",
+      "hero_overlay": "bg-gradient-to-t from-[#0B0C0E] via-[#0B0C0E]/40 to-black/30 (Strict limit: never black/100, let ocean & villa architecture breathe)",
+      "footer": "Deepest noir #070809 with high py-24 padding and massive typographic brand statement"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Generous Spacing (2-3x default Tailwind). p-6 to p-12 inside containers to eliminate collision.",
+    "grid_modes": {
+      "hero_bento": "Asymmetric Tetris grid (Mode A) in Villa Features section: 12-column layout with spans 8, 4, 4, 4, 8 for visual rhythm",
+      "gallery_bento": "Masonry/Tetris grid with 1 col-span-2 row-span-2 anchor + 4 supporting viewports",
+      "rates_grid": "Mode B high-clarity 3-tier seasonal card deck (Low Season, High Season, Festive) with matching heights and tabbed policies"
+    }
+  },
+  "motion_and_interactions": {
+    "smooth_scroll": "Lenis smooth scrolling (momentum and weight feel)",
+    "hero_animation": "Masked line-by-line kinetic reveal on-load + subtle scale-down zoom on hero background",
+    "editorial_marquee": "One slow, whisper-quiet editorial ribbon drifting across the screen with serene typographic tokens: 'BLACK GARDEN • 4 OCEAN SUITES • 7,000 SQ FT SANCTUARY • HEATED INFINITY POOL • DEDICATED CONCIERGE & PRIVATE CHEF'",
+    "micro_interactions": "Hover scale on buttons (scale-102), subtle image zoom (scale-105) within clipped frames, toast notifications on reservation inquiries using Sonner"
+  },
+  "image_assets": {
+    "hero_exterior_pool": {
+      "url": "https://images.unsplash.com/photo-1790276317950-cd0cad99655d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBvY2VhbmZyb250JTIwdmlsbGElMjBpbmZpbml0eSUyMHBvb2wlMjBjYXJpYmJlYW58ZW58MHx8fHwxNzk1MTE4MDEwfDA&ixlib=rb-4.1.0&q=85",
+      "category": "Hero / Living Room to Ocean Pool View",
+      "description": "Dramatic indoor-outdoor architectural view looking out past modern living salon to infinity pool and ocean horizon"
+    },
+    "aerial_black_garden_coast": {
+      "url": "https://images.unsplash.com/photo-1790276319109-d6b4fdeb9073?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwyfHxsdXh1cnklMjBvY2VhbmZyb250JTIwdmlsbGElMjBpbmZpbml0eSUyMHBvb2wlMjBjYXJpYmJlYW58ZW58MHx8fHwxNzk1MTE4MDEwfDA&ixlib=rb-4.1.0&q=85",
+      "category": "Architecture / Aerial Coastline",
+      "description": "Stunning aerial view of the minimalist white architectural villa nestled directly on the turquoise coastal promontory"
+    },
+    "infinity_pool_deck": {
+      "url": "https://images.pexels.com/photos/12715491/pexels-photo-12715491.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "category": "Exteriors / Infinity Pool & Jacuzzi",
+      "description": "Long linear private infinity pool extending towards the calm Caribbean sea with travertine sun lounging terraces"
+    },
+    "primary_ocean_suite": {
+      "url": "https://images.unsplash.com/photo-1793891703633-0623d02dde98?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjB2aWxsYSUyMGJlZHJvb20lMjBvY2VhbiUyMHZpZXclMjBtb2Rlcm4lMjBpbnRlcmlvcnxlbnwwfHx8fDE3OTUxMTgwMTR8MA&ixlib=rb-4.1.0&q=85",
+      "category": "Interiors / Primary Suite Level 2",
+      "description": "Primary upper floor master suite with king-sized linens, panoramic floor-to-ceiling glass sliding doors opening to private ocean deck"
+    },
+    "sunset_lounge_suite": {
+      "url": "https://images.unsplash.com/photo-1668277155756-0ebb2801f6b4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTN8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjB2aWxsYSUyMGJlZHJvb20lMjBvY2VhbiUyMHZpZXclMjBtb2Rlcm4lMjBpbnRlcmlvcnxlbnwwfHx8fDE3OTUxMTgwMTR8MA&ixlib=rb-4.1.0&q=85",
+      "category": "Interiors / Guest Suite Sunset",
+      "description": "Warm golden hour sunset flooding through floor-to-ceiling glass in the lower level king guest suite"
+    },
+    "grand_salon_dining_chef": {
+      "url": "https://images.unsplash.com/photo-1781344334914-2d0bfac48887?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzV8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBsdXh1cnklMjB2aWxsYSUyMGxpdmluZyUyMGRpbmluZyUyMHByaXZhdGUlMjBjaGVmfGVufDB8fHx8MTc5NTExODAyMXww&ixlib=rb-4.1.0&q=85",
+      "category": "Interiors / Chef Kitchen & Grand Dining Salon",
+      "description": "State-of-the-art chef kitchen with marble waterfall island, high-end culinary appliances, and open-plan dining space"
+    },
+    "beach_terrace_loungers": {
+      "url": "https://images.unsplash.com/photo-1790276320025-886db38c7267?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwzfHxsdXh1cnklMjBvY2VhbmZyb250JTIwdmlsbGElMjBpbmZpbml0eSUyMHBvb2wlMjBjYXJpYmJlYW58ZW58MHx8fHwxNzk1MTE4MDEwfDA&ixlib=rb-4.1.0&q=85",
+      "category": "Exteriors / Waterfront Loungers & Umbrellas",
+      "description": "Private sun loungers under white parasols on the coastal rocks touching the turquoise Anguillian waters"
+    },
+    "cayman_coastline_setting": {
+      "url": "https://images.pexels.com/photos/29201939/pexels-photo-29201939.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "category": "Environment / Anguilla Black Garden Coast",
+      "description": "Dramatic tropical ocean coastline and secluded private cove surrounding the villa"
+    }
+  },
+  "site_structure_and_pages": [
+    {
+      "route": "/",
+      "name": "Home",
+      "sections": [
+        "Kinetic Hero with line-by-line masked on-load reveal & subtle 3D/parallax tilt",
+        "Editorial Ribbon (slow marquee)",
+        "The Estate Narrative (Black Garden, Anguilla architectural vision)",
+        "Villa Specifications & Bed/Bath Bento",
+        "Key Services & Bespoke Concierge Showcase",
+        "Curated Photo Showcase with spotlight framing",
+        "Guest Accolades & Press quotes",
+        "Quick Reservation Drawer Trigger & Direct Inquiry CTA"
+      ]
+    },
+    {
+      "route": "/gallery",
+      "name": "Gallery",
+      "features": [
+        "Filter categories: All, Architecture & Exteriors, Suites & Baths, Living & Culinary",
+        "High-definition Lightbox Modal with keyboard navigation (Esc, Arrow keys) and zoom",
+        "Exquisite metadata captions (e.g. 'Primary Suite Level 2 — His & Hers Baths, Sunset Deck')"
+      ]
+    },
+    {
+      "route": "/rates",
+      "name": "Rates & Availability",
+      "features": [
+        "3 Tier Seasonal Cards: Summer/Low ($2,850/night), Winter/High ($3,650/night), Festive ($9,200/night)",
+        "Live Availability Calendar with interactive booked vs available date ranges",
+        "Interactive Policy Tabs: Rates & Inclusions, Deposit & Payment, Cancellation Policy, Check-In/Check-Out, House Rules",
+        "Instant Stay Cost Estimator calculator (dates + guests + tax/service auto-breakdown)"
+      ]
+    },
+    {
+      "route": "/reviews",
+      "name": "Reviews & Guest Experiences",
+      "features": [
+        "Curated authentic guest reviews with verified travel dates & ratings",
+        "Submit a Guest Experience review form with star rating and memory story",
+        "Guestbook highlights & concierge praise"
+      ]
+    },
+    {
+      "route": "/blog",
+      "name": "Journal / Journal Article",
+      "features": [
+        "Editorial stories: 'The Hidden Beaches of Anguilla', 'Inside Villa Rêve Noir: Architectural Conception', 'The Ultimate 5-Day Anguilla Culinary Itinerary'",
+        "Dynamic article view with high-res photography, reading time, and related insights"
+      ]
+    },
+    {
+      "route": "/contact",
+      "name": "Contact & Location",
+      "features": [
+        "Direct Contact inquiry form (Name, Email, Phone, Preferred dates, Special requests)",
+        "Direct villa management concierge phone, WhatsApp link, and VIP arrival details",
+        "Interactive Location Map & Island Guide (Black Garden bay, Clayton J. Lloyd International Airport transfer, Blowing Point Ferry Terminal)"
+      ]
+    },
+    {
+      "route": "/admin",
+      "name": "Private Management Portal",
+      "features": [
+        "Password-protected staff / owner dashboard (default demo login provided)",
+        "View incoming Reservation Inquiries with status (Pending, Confirmed, Archived)",
+        "View Contact & Concierge requests",
+        "Availability Calendar Date Blocker (add/remove booked blackout dates)"
+      ]
+    }
+  ],
+  "components_blueprint": {
+    "Navbar": "components/Navbar.js (Crystal glass, original SVG monogram, desktop menu, Book Your Stay drawer button, mobile sheet)",
+    "Footer": "components/Footer.js (Deep noir, giant luxury serif branding, quick links, newsletter/concierge direct, copyright 2026)",
+    "ReservationModal": "components/ReservationModal.js (Drawer / modal with check-in/out, guests, special requests, instant email notification simulation)",
+    "AvailabilityCalendar": "components/AvailabilityCalendar.js (Visual monthly grid indicating booked blackout dates and selectable ranges)",
+    "Lightbox": "components/Lightbox.js (Fullscreen photo viewer with swipe/arrows and captions)",
+    "Marquee": "components/EditorialMarquee.js (Whisper-quiet infinite scroll ribbon)",
+    "HeroSection": "components/HeroSection.js (Kinetic line reveal + interactive cursor spotlight)",
+    "VillaBento": "components/VillaBento.js (Architectural specs, 4 suites breakdown, pool stats, smart tech)"
+  },
+  "testing_requirements": {
+    "rule": "Every interactive and key informational element MUST include a data-testid attribute in kebab-case",
+    "required_testids": [
+      "nav-home-link",
+      "nav-gallery-link",
+      "nav-rates-link",
+      "nav-reviews-link",
+      "nav-blog-link",
+      "nav-contact-link",
+      "nav-reserve-button",
+      "hero-title",
+      "hero-reserve-cta",
+      "hero-explore-gallery-cta",
+      "reservation-modal",
+      "reservation-form-firstname",
+      "reservation-form-lastname",
+      "reservation-form-email",
+      "reservation-form-phone",
+      "reservation-form-dates",
+      "reservation-form-guests",
+      "reservation-form-message",
+      "reservation-form-submit-button",
+      "gallery-filter-all",
+      "gallery-filter-exteriors",
+      "gallery-filter-interiors",
+      "rates-card-low-season",
+      "rates-card-high-season",
+      "rates-card-festive-season",
+      "rates-calculator-nights-input",
+      "rates-calculator-total",
+      "contact-form-submit-button",
+      "admin-login-password-input",
+      "admin-login-submit-button",
+      "admin-reservations-table",
+      "admin-block-date-button"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Build a stunning, ultra-refined luxury experience worthy of an Awwwards Site of the Day for Villa Rêve Noir.",
+    "Use standard JavaScript (.js / .jsx) files as configured in package.json. DO NOT use TypeScript .tsx extensions.",
+    "Install and integrate @phosphor-icons/react or use lucide-react (already available) for elegant, ultra-fine icon work.",
+    "Embed Google Fonts for Playfair Display / Cormorant Garamond and IBM Plex Sans in public/index.html or @import in index.css.",
+    "Ensure dark obsidian background (#0B0C0E) is primary with warm sand gold (#E6C9A8) accents and crystal glass headers.",
+    "Never use fully transparent backgrounds behind text or dropdown menus; always provide solid or backdrop-blurred tinted panels.",
+    "Hook up backend FastAPI endpoints in /app/backend/server.py or mock seamlessly with local storage persistence for reservations, contact submissions, and admin booked dates.",
+    "All interactive buttons, links, inputs, and modals MUST include the specified data-testid attributes."
+  ]
+}

@@ -1,0 +1,32 @@
+# Villa Rêve Noir — PRD
+
+## Original problem statement
+"build this site: https://www.villarevenoir.com/"
+
+User choices: reuse villa's own photos & text; reservation requests saved + emailed to info@villarevenoir.com; pages Home, Gallery, Rates, Reviews, Blog, Contact; fresh, more upscale redesign.
+
+## Architecture
+- React (CRA) + framer-motion + lenis; FastAPI + MongoDB; Emergent managed email (Resend proxy) in backend/emailer.py
+- JWT admin auth (single seeded admin from .env), Bearer token in localStorage + httpOnly cookie
+- 92 original villa photos saved to /frontend/public/images; logo recoloured from original; favicon.svg/png
+
+## Personas
+- Prospective luxury guests browsing & requesting dates
+- Villa owner/manager handling requests, availability and reviews
+
+## Core requirements
+- Cinematic home (preloader, masked hero reveal, 3D tilt + parallax, marquee, bento, amenities, services, showcase, journal, CTA)
+- Gallery with Interiors/Exteriors filter + lightbox
+- Rates: 3 seasons (Inquire for pricing), availability calendar from booked ranges, policy tabs
+- Reservation drawer (season + minimum-night hint, booked-date warning) → saved + emailed
+- Reviews: guest submission, admin approval before publishing
+- Journal: 4 original posts + article pages
+- Contact form → saved + emailed
+- Owner portal /admin: reservations (status), messages, availability blocks, reviews moderation
+
+## Implemented (2026-11-19)
+- All above; hero overlap on short viewports fixed (hero grows instead of sliding under header)
+
+## Backlog
+- P1: Guest auto-confirmation email; season-specific price display once owner shares rates
+- P2: Gallery captions per room; owner password change in portal; SEO/sitemap
