@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { IMG } from "../../data/content";
 import { useReserve } from "../ReserveProvider";
 import { Reveal } from "../Reveal";
+import { GoogleBadge } from "../GoogleReviews";
 
 const PICS = [
   [IMG.cliffs, "Aerial view of the villa on the cliffs", "col-span-2 row-span-2"],
@@ -45,6 +46,7 @@ export const FinalCta = () => {
         <button onClick={() => openReserve()} data-testid="final-cta-reserve-button" className="mt-10 bg-[var(--bone)] text-[var(--noir)] px-8 py-5 font-mono text-xs tracking-[0.18em] uppercase hover:bg-[var(--gold)] transition-colors duration-300">
           Request your dates
         </button>
+        <div className="mt-10"><GoogleBadge testId="home-google-badge" /></div>
       </div>
     </section>
   );

@@ -61,8 +61,8 @@ export default function Reviews() {
           <p className="text-[var(--mist)]">Loading…</p>
         ) : list.length === 0 ? (
           <div className="border border-[var(--line)] p-12 text-center" data-testid="reviews-empty">
-            <p className="font-display text-2xl text-[var(--bone)]">No reviews yet</p>
-            <p className="mt-3 text-base text-[var(--stone)]">Stayed with us? Be the first to share your experience below.</p>
+            <p className="font-display text-2xl text-[var(--bone)]">No reviews on this site yet</p>
+            <p className="mt-3 text-base text-[var(--stone)]">Read our Google reviews above, or share your stay below.</p>
           </div>
         ) : (
           <div className="columns-1 md:columns-2 lg:columns-3 gap-6 [&>*]:mb-6">

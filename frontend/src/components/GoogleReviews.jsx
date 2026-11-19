@@ -20,13 +20,44 @@ const GoogleReview = ({ r, i }) => (
   </Reveal>
 );
 
+export const GOOGLE_URL = "https://share.google/cb9CM4ipGptYPFXfo";
+export const GOOGLE_RATING = 5.0;
+
+export const GoogleBadge = ({ testId = "google-badge" }) => (
+  <a href={GOOGLE_URL} target="_blank" rel="noreferrer" data-testid={testId} className="group inline-flex items-center gap-3 text-base text-[var(--bone)]">
+    <Stars n={GOOGLE_RATING} />
+    <span><span className="font-medium">{GOOGLE_RATING.toFixed(1)}</span> on Google</span>
+    <span className="link-line text-[var(--gold)] inline-flex items-center gap-1">Read reviews <ArrowUpRight className="h-4 w-4" /></span>
+  </a>
+);
+
+const GoogleFallback = () => (
+  <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pt-24" data-testid="google-reviews">
+    <div className="grid lg:grid-cols-12 gap-10 items-end border-b border-[var(--line)] pb-16">
+      <div className="lg:col-span-7">
+        <h2 className="font-display text-3xl sm:text-4xl text-[var(--bone)]">Rated on Google</h2>
+        <div className="mt-8 flex items-end gap-5">
+          <p className="font-display text-6xl text-[var(--bone)] leading-none" data-testid="google-rating">{GOOGLE_RATING.toFixed(1)}</p>
+          <div className="pb-1"><Stars n={GOOGLE_RATING} size="h-5 w-5" /><p className="mt-2 text-base text-[var(--stone)]">Average guest rating on Google</p></div>
+        </div>
+      </div>
+      <div className="lg:col-span-5 lg:text-right">
+        <p className="text-base text-[var(--stone)] leading-relaxed">Read what our guests wrote about their stay, or share your own.</p>
+        <a href={GOOGLE_URL} target="_blank" rel="noreferrer" data-testid="google-reviews-link" className="mt-6 inline-flex items-center gap-2 bg-[var(--bone)] text-[var(--noir)] px-7 py-4 font-mono text-xs tracking-[0.18em] uppercase hover:bg-[var(--gold)] transition-colors duration-300">
+          Read our Google reviews <ArrowUpRight className="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+);
+
 export const GoogleReviews = () => {
   const [data, setData] = useState(null);
   useEffect(() => {
     http.get("/google-reviews").then((r) => setData(r?.data ?? null)).catch(() => setData(null));
     return undefined;
   }, []);
-  if (!data?.configured) return null;
+  if (!data?.configured) return <GoogleFallback />;
   const reviews = Array.isArray(data?.reviews) ? data.reviews : [];
   return (
     <section className="mx-auto max-w-[1600px] px-6 lg:px-12 pt-24" data-testid="google-reviews">
