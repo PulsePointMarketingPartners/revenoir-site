@@ -38,7 +38,7 @@ const GoogleFallback = () => (
         <h2 className="font-display text-3xl sm:text-4xl text-[var(--bone)]">Rated on Google</h2>
         <div className="mt-8 flex items-end gap-5">
           <p className="font-display text-6xl text-[var(--bone)] leading-none" data-testid="google-rating">{GOOGLE_RATING.toFixed(1)}</p>
-          <div className="pb-1"><Stars n={GOOGLE_RATING} size="h-5 w-5" /><p className="mt-2 text-base text-[var(--stone)]">Average guest rating on Google</p></div>
+          <div className="pb-1"><Stars n={GOOGLE_RATING} size="h-5 w-5" /><p className="mt-2 text-base text-[var(--stone)]">from 11 guest reviews on Google</p></div>
         </div>
       </div>
       <div className="lg:col-span-5 lg:text-right">

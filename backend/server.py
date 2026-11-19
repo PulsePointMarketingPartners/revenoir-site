@@ -263,6 +263,7 @@ async def create_review(body: ReviewIn):
 class AdminReviewIn(ReviewIn):
     source: Literal["google", "site"] = "google"
     featured: bool = True
+    quote: str = Field(default="", max_length=300)
 
 
 @api.post("/admin/reviews")
@@ -378,6 +379,16 @@ app.add_middleware(
 )
 
 
+GOOGLE_SEED = [
+    {"name": "Ashley Clark", "quote": "Villa Rêve Noir was truly one of the most beautiful places we’ve stayed.",
+     "text": "Villa Rêve Noir was truly one of the most beautiful places we’ve stayed. The home itself is stunning — the sleek, modern styling gives it such a luxurious feel while still being incredibly comfortable and welcoming. Every detail felt thoughtfully designed, from the open living spaces to the gorgeous finishes throughout.\n\nThe kitchen was especially impressive, with top-of-the-line appliances that made it easy and enjoyable to cook and spend time together. It really felt like a space created for both relaxation and entertaining.\n\nThe views are absolutely breathtaking. Waking up and seeing the ocean and surrounding landscape from the villa never got old — every moment felt peaceful and private. Speaking of privacy, the property feels tucked away in the best way, giving you that secluded escape while still being just minutes from beautiful beaches and some fantastic restaurants.\n\nIt’s the perfect balance of luxury, comfort, and convenience. We left already talking about how much we’d love to come back. Villa Rêve Noir is truly a special place."},
+    {"name": "Sharon D", "quote": "This exclusive villa made all of our vacation dreams a reality.",
+     "text": "We were searching to rent a private waterfront villa in Anguilla and I'm so glad we chose Reve Noir. It's a stunning luxury property that gave us the perfect mix of privacy, comfort, and convenience - plus an unmatched ocean view!\n\nThis exclusive villa made all of our vacation dreams a reality. Reve Noir is thoughtfully designed and decorated with layer upon layer of luxury. From the multi-level architecture to the open-concept living areas to the infinity pool and breathtaking terrace, every element works together to create an unforgettable private Anguilla retreat.\n\nYou never know how the bedding is going to be when you rent a home, but all of the bedrooms at Reve Noir were spacious and beyond comfortable. We loved the oversized showers, ultra-plush robes, walk-in closets—seriously, think of every feature that could send you over the moon and it's here—there's even a remote-controlled flatscreen TV that rises up from the foot of the bed! So fun!\n\nVilla Reve Noir is so close to Anguilla's beautiful beaches and amazing restaurants, too. We loved taking a gorgeous 10-15 min. drive up the coast to the beach at Shoal Bay, enjoying brunch and an island cocktail, hanging at the beach, then back to the villa to relax poolside. Reve Noir's host even arranged for a massage therapist for the ultimate in relaxation right on that spectacular terrace. Out of this world, yet affordable, this is a mind-body care service you shouldn't miss! Our host really thought of everything. You can even request a private chef for dinner out on the terrace.\n\nIf you're looking to make vacation memories that will last a lifetime, Reve Noir in Anguilla is your villa!"},
+    {"name": "Adrienne Collins", "quote": "Everything about the villa feels intentional—from the design to the way the spaces open up to the ocean.",
+     "text": "Everything about the villa feels intentional—from the design to the way the spaces open up to the ocean. I found myself slowing down without even trying, whether it was early mornings with a view or quiet evenings by the pool.\n\nIt’s private, beautifully done, and incredibly easy to settle into. At the same time, you’re just minutes from some of the best beaches and restaurants, which makes the experience even better.\n\nWhat I appreciated most was how effortless the entire stay felt. Nothing distracted from simply being present and enjoying the space.\n\nTruly an amazing experience—I would absolutely go back."},
+]
+
+
 @app.on_event("startup")
 async def startup():
     await db.users.create_index("email", unique=True)
@@ -387,6 +398,12 @@ async def startup():
     await db.reservations.create_index("created_at")
     await db.reviews.create_index([("approved", 1), ("created_at", -1)])
     admin_email = os.environ['ADMIN_EMAIL'].lower()
+    if not await db.seeds.find_one({"name": "google_reviews_v1"}):
+        for i, r in enumerate(GOOGLE_SEED):
+            await db.reviews.update_one({"id": f"google-seed-{i}"}, {"$setOnInsert": {
+                "id": f"google-seed-{i}", "location": "", "stay": "", "rating": 5, "source": "google",
+                "approved": True, "featured": True, "created_at": now_iso(), **r}}, upsert=True)
+        await db.seeds.insert_one({"name": "google_reviews_v1", "created_at": now_iso()})
     if not await db.users.find_one({"email": admin_email}):
         await db.users.insert_one({"id": new_id(), "email": admin_email, "name": "Villa Admin", "role": "admin",
                                    "password_hash": hash_password(os.environ['ADMIN_PASSWORD']),

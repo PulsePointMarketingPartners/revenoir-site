@@ -69,8 +69,8 @@ export default function Reviews() {
             {list.map((r, i) => (
               <Reveal key={r.id} delay={(i % 3) * 0.06} className="break-inside-avoid border border-[var(--line)] p-8" data-testid={`review-card-${i}`}>
                 <Stars n={r.rating} />
-                <p className="mt-6 text-lg text-[var(--bone)] leading-relaxed">“{r.text}”</p>
-                <p className="mt-6 text-sm text-[var(--mist)]">{r.name}{r.location ? ` · ${r.location}` : ""}{r.stay ? ` · ${r.stay}` : ""}</p>
+                <p className="mt-6 text-lg text-[var(--bone)] leading-relaxed whitespace-pre-line">“{r.text}”</p>
+                <p className="mt-6 text-sm text-[var(--mist)]">{r.name}{r.location ? ` · ${r.location}` : ""}{r.stay ? ` · ${r.stay}` : ""}{r.source === "google" ? " · Google review" : ""}</p>
               </Reveal>
             ))}
           </div>

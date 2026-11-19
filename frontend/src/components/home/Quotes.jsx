@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Star } from "lucide-react";
 import { http, asList } from "../../lib/api";
 import { Reveal } from "../Reveal";
@@ -10,8 +11,9 @@ const Quote = ({ q, big, i }) => (
       <span className="inline-flex gap-1" aria-label={`${q?.rating ?? 5} out of 5 stars`}>
         {[1, 2, 3, 4, 5].map((n) => <Star key={n} className={`h-4 w-4 ${n <= (q?.rating ?? 5) ? "fill-[var(--gold)] text-[var(--gold)]" : "text-[var(--mist)]"}`} />)}
       </span>
-      <blockquote className={`mt-6 font-display text-[var(--bone)] leading-snug ${big ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"}`}>“{q?.text}”</blockquote>
-      <figcaption className="mt-6 text-sm text-[var(--mist)]">{q?.name}{q?.location ? `, ${q.location}` : ""}{q?.source === "google" ? " · via Google" : ""}</figcaption>
+      <blockquote className={`mt-6 font-display text-[var(--bone)] leading-snug ${big ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"}`}>“{q?.quote || q?.text}”</blockquote>
+      <figcaption className="mt-6 text-sm text-[var(--mist)]">{q?.name}{q?.location ? `, ${q.location}` : ""}{q?.source === "google" ? " · Google review" : ""}</figcaption>
+      <Link to="/reviews" data-testid={`home-quote-read-${i}`} className="mt-4 inline-block text-sm text-[var(--gold)] link-line">Read the full review</Link>
     </figure>
   </Reveal>
 );
@@ -28,7 +30,7 @@ export const Quotes = () => {
     <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-28 lg:py-36" data-testid="home-quotes">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
         <h2 className="font-display text-3xl sm:text-4xl text-[var(--bone)]">From our guests</h2>
-        <a href={GOOGLE_URL} target="_blank" rel="noreferrer" data-testid="home-quotes-google-link" className="eyebrow link-line self-start sm:self-auto">All reviews on Google</a>
+        <a href={GOOGLE_URL} target="_blank" rel="noreferrer" data-testid="home-quotes-google-link" className="eyebrow link-line self-start sm:self-auto">All 11 reviews on Google</a>
       </div>
       <div className="grid lg:grid-cols-12 gap-12">
         <Quote q={first} big i={0} />
