@@ -119,6 +119,31 @@ def _row(label: str, value) -> str:
             f'<td style="padding:6px 0;color:#1a1a1a;font-size:15px">{escape(str(value or "—"))}</td></tr>')
 
 
+def _nice(d) -> str:
+    return d.strftime("%A, %B %-d, %Y")
+
+
+def render_guest_confirmation(first_name: str, check_in, check_out, nights: int, guests: int) -> str:
+    rows = "".join(_row(k, v) for k, v in [("Arrival", _nice(check_in)), ("Departure", _nice(check_out)),
+                                           ("Nights", nights), ("Guests", guests)])
+    return (f'<table role="presentation" width="100%" style="background:#0e1012;padding:40px 0"><tr><td align="center">'
+            f'<table role="presentation" width="560" style="background:#ffffff;font-family:Arial,Helvetica,sans-serif">'
+            f'<tr><td style="background:#0e1012;padding:28px 40px;color:#f3f4f2;font-size:13px;letter-spacing:5px;text-transform:uppercase">'
+            f'Villa R&ecirc;ve Noir<br><span style="font-size:11px;letter-spacing:3px;color:#9aa0a4">Black Garden &middot; Anguilla</span></td></tr>'
+            f'<tr><td style="padding:40px 40px 8px;font-size:26px;color:#0e1012;font-family:Georgia,serif">Thank you, {escape(first_name)}.</td></tr>'
+            f'<tr><td style="padding:8px 40px 24px;font-size:15px;line-height:1.7;color:#3b4045">'
+            f'We have received your reservation request. Our concierge is checking availability and will reply personally '
+            f'with your rate and next steps, usually within one business day.</td></tr>'
+            f'<tr><td style="padding:0 40px"><table role="presentation" width="100%" style="border-top:1px solid #e3e5e6;border-bottom:1px solid #e3e5e6;padding:16px 0">{rows}</table></td></tr>'
+            f'<tr><td style="padding:24px 40px 8px;font-size:15px;line-height:1.7;color:#3b4045">'
+            f'No payment has been taken. Once we confirm, a 50% deposit holds your dates.</td></tr>'
+            f'<tr><td style="padding:8px 40px 40px;font-size:15px;line-height:1.7;color:#3b4045">'
+            f'Check-in is from 4:00 p.m. and check-out by 11:00 a.m. Complimentary transfers from the airport or Blowing Point ferry terminal are included.</td></tr>'
+            f'<tr><td style="background:#f3f4f2;padding:20px 40px;font-size:12px;color:#6b7074">'
+            f'You are receiving this because a reservation request was made on the Villa R&ecirc;ve Noir website with this address.</td></tr>'
+            f'</table></td></tr></table>')
+
+
 def render_notification(title: str, rows: list[tuple[str, object]]) -> str:
     body = "".join(_row(k, v) for k, v in rows)
     return (f'<table role="presentation" width="100%" style="background:#f4f1ec;padding:32px 0"><tr><td align="center">'

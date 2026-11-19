@@ -5,6 +5,7 @@ import { Amenities } from "../components/home/Amenities";
 import { Services } from "../components/home/Services";
 import { Showcase, FinalCta } from "../components/home/Showcase";
 import { JournalTeaser } from "../components/Journal";
+import { Quotes } from "../components/home/Quotes";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Bento />
       <Amenities />
       <Services />
+      <Quotes />
       <Showcase />
       <JournalTeaser />
       <FinalCta />

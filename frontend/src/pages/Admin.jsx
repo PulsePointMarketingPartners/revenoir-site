@@ -87,22 +87,50 @@ const Availability = ({ rows, reload }) => {
   );
 };
 
-const ReviewsAdmin = ({ rows, reload }) => {
-  const approve = async (id, approved) => { await http.patch(`/admin/reviews/${id}`, { approved }); reload(); };
-  const del = async (id) => { await http.delete(`/admin/reviews/${id}`); reload(); };
-  if (!rows.length) return <Empty t="No reviews submitted yet." />;
+const EMPTY_REVIEW = { name: "", location: "", rating: 5, text: "" };
+
+const AddGoogleReview = ({ reload }) => {
+  const [f, setF] = useState(EMPTY_REVIEW);
+  const submit = async (e) => {
+    e.preventDefault();
+    try { await http.post("/admin/reviews", { ...f, rating: Number(f.rating), source: "google", featured: true }); setF(EMPTY_REVIEW); reload(); toast.success("Review added and featured on the home page"); }
+    catch (err) { toast.error(errMsg(err)); }
+  };
   return (
+    <form onSubmit={submit} className="grid gap-6 border border-[var(--line)] p-8 mb-10" data-testid="admin-add-review-form">
+      <p className="font-display text-2xl text-[var(--bone)]">Add a review from Google</p>
+      <div className="grid sm:grid-cols-3 gap-6">
+        <label><span className="field-label">Guest name</span><input required className="field" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} data-testid="admin-add-review-name" /></label>
+        <label><span className="field-label">From (optional)</span><input className="field" value={f.location} onChange={(e) => setF({ ...f, location: e.target.value })} data-testid="admin-add-review-location" /></label>
+        <label><span className="field-label">Stars</span><select className="field bg-[var(--noir)]" value={f.rating} onChange={(e) => setF({ ...f, rating: e.target.value })} data-testid="admin-add-review-rating">{[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n}</option>)}</select></label>
+      </div>
+      <label><span className="field-label">Review text</span><textarea required minLength={10} rows={3} className="field resize-none" value={f.text} onChange={(e) => setF({ ...f, text: e.target.value })} data-testid="admin-add-review-text" /></label>
+      <button data-testid="admin-add-review-submit" className="justify-self-start bg-[var(--bone)] text-[var(--noir)] px-6 py-3 font-mono text-xs tracking-[0.18em] uppercase hover:bg-[var(--gold)] transition-colors">Add and feature</button>
+    </form>
+  );
+};
+
+const ReviewsAdmin = ({ rows, reload }) => {
+  const patch = async (id, body) => { await http.patch(`/admin/reviews/${id}`, body); reload(); };
+  const del = async (id) => { await http.delete(`/admin/reviews/${id}`); reload(); };
+  return (
+    <div>
+      <AddGoogleReview reload={reload} />
+      {!rows.length ? <Empty t="No reviews yet." /> : (
     <div className="space-y-4" data-testid="admin-reviews-list">
       {rows.map((r) => (
         <div key={r.id} className="border border-[var(--line)] p-6" data-testid={`admin-review-${r.id}`}>
-          <div className="flex justify-between gap-4"><p className="text-[var(--bone)]">{r.name} · {r.rating}★ {r.location && `· ${r.location}`}</p><span className={`font-mono text-xs uppercase tracking-[0.2em] ${r.approved ? "text-[var(--tide)]" : "text-[var(--gold)]"}`}>{r.approved ? "Published" : "Awaiting approval"}</span></div>
+          <div className="flex justify-between gap-4"><p className="text-[var(--bone)]">{r.name} · {r.rating}★ {r.location && `· ${r.location}`} {r.source === "google" && "· Google"}</p><span className={`font-mono text-xs uppercase tracking-[0.2em] ${r.approved ? "text-[var(--tide)]" : "text-[var(--stone)]"}`}>{r.approved ? (r.featured ? "Published · on home page" : "Published") : "Awaiting approval"}</span></div>
           <p className="mt-3 text-[var(--stone)]">{r.text}</p>
-          <div className="mt-4 flex gap-3">
-            <button onClick={() => approve(r.id, !r.approved)} data-testid={`admin-review-toggle-${r.id}`} className="border border-[var(--line)] px-4 py-2 font-mono text-xs uppercase tracking-[0.2em] hover:border-[var(--gold)]">{r.approved ? "Unpublish" : "Approve"}</button>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <button onClick={() => patch(r.id, { approved: !r.approved })} data-testid={`admin-review-toggle-${r.id}`} className="border border-[var(--line)] px-4 py-2 font-mono text-xs uppercase tracking-[0.2em] hover:border-[var(--gold)]">{r.approved ? "Unpublish" : "Approve"}</button>
+            <button onClick={() => patch(r.id, { featured: !r.featured, ...(r.featured ? {} : { approved: true }) })} data-testid={`admin-review-feature-${r.id}`} className="border border-[var(--line)] px-4 py-2 font-mono text-xs uppercase tracking-[0.2em] hover:border-[var(--gold)]">{r.featured ? "Remove from home" : "Feature on home"}</button>
             <button onClick={() => del(r.id)} data-testid={`admin-review-delete-${r.id}`} className="border border-[var(--line)] px-4 py-2 font-mono text-xs uppercase tracking-[0.2em] hover:border-red-400">Delete</button>
           </div>
         </div>
       ))}
+    </div>
+      )}
     </div>
   );
 };

@@ -28,6 +28,9 @@ User choices: reuse villa's own photos & text; reservation requests saved + emai
 - All above; hero overlap on short viewports fixed (hero grows instead of sliding under header)
 - Design-rules pass: removed marquee, preloader, grain, glass blur, hover zooms, numbered labels, kickers, italic serif, cream palette, giant stats, em dashes in site copy; new palette ink/white/sea-teal, Tenor Sans headings, 16px body; rates as rows, amenities as columns
 - Intro photo reframed: terrace photo beside text, aerial as full-width 21:9 band with captions
+- Guest confirmation email (render_guest_confirmation) sent to the guest after each reservation request; max 3 per address per 24h
+- Room-by-room tour on /gallery#rooms (4 bedrooms + matching bath photo, captions describe only what's visible; suite names not confirmed by owner); linked from home Details
+- Featured guest quotes on home ("From our guests"), hidden until owner adds reviews via portal → Reviews → "Add a review from Google" (auto-published + featured) or features an approved site review
 - Google reviews section (/api/google-reviews, Places API New, 24h Mongo cache) — live comments shown once GOOGLE_MAPS_API_KEY is added; until then a "5.0 on Google" block (rating hard-coded, read 2026-11-19) links to the owner's share link https://share.google/cb9CM4ipGptYPFXfo on Reviews page and home CTA
 
 ## Backlog

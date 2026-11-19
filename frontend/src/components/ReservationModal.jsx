@@ -102,7 +102,7 @@ export const ReservationModal = ({ open, onClose, preset }) => {
               {done ? (
                 <div data-testid="reservation-success" className="mt-12">
                   <p className="font-display text-2xl text-[var(--bone)]">Thank you, {form.first_name}.</p>
-                  <p className="mt-4 text-[var(--stone)] max-w-md">Your request for {form.check_in} → {form.check_out} has reached our team. We'll reply personally with availability and rates.</p>
+                  <p className="mt-4 text-[var(--stone)] max-w-md">Your request for {form.check_in} → {form.check_out} has reached our team. A confirmation is on its way to {form.email}, and we'll reply personally with availability and rates.</p>
                   <button onClick={onClose} data-testid="reservation-success-close" className="mt-10 eyebrow link-line">Return to the villa</button>
                 </div>
               ) : (

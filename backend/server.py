@@ -18,7 +18,7 @@ from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
-from emailer import send_email, render_notification
+from emailer import send_email, render_notification, render_guest_confirmation
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
@@ -144,9 +144,16 @@ async def create_reservation(body: ReservationIn):
         ("Guests", body.guests), ("Message", body.message)])
     email_id = await send_email(to=OWNER_EMAIL, subject=f"Reservation request — {body.first_name} {body.last_name}", html=html)
     doc["email_sent"] = bool(email_id)
+    since = (datetime.now(timezone.utc) - timedelta(hours=24)).isoformat()
+    recent = await db.reservations.count_documents({"email": body.email, "created_at": {"$gte": since}, "guest_email_sent": True})
+    guest_id = None
+    if recent < 3:
+        guest_id = await send_email(to=body.email, subject="We received your request | Villa Rêve Noir",
+                                    html=render_guest_confirmation(body.first_name, body.check_in, body.check_out, nights, body.guests))
+    doc["guest_email_sent"] = bool(guest_id)
     await db.reservations.insert_one(doc)
     doc.pop("_id", None)
-    return {"id": doc["id"], "status": "pending", "email_sent": doc["email_sent"]}
+    return {"id": doc["id"], "status": "pending", "email_sent": doc["email_sent"], "guest_email_sent": doc["guest_email_sent"]}
 
 
 @api.get("/admin/reservations")
@@ -248,9 +255,28 @@ class ReviewIn(BaseModel):
 @api.post("/reviews")
 async def create_review(body: ReviewIn):
     doc = body.model_dump()
-    doc.update(id=new_id(), approved=False, created_at=now_iso())
+    doc.update(id=new_id(), approved=False, featured=False, source="site", created_at=now_iso())
     await db.reviews.insert_one(doc)
     return {"id": doc["id"], "approved": False}
+
+
+class AdminReviewIn(ReviewIn):
+    source: Literal["google", "site"] = "google"
+    featured: bool = True
+
+
+@api.post("/admin/reviews")
+async def admin_add_review(body: AdminReviewIn, user=Depends(current_admin)):
+    doc = body.model_dump()
+    doc.update(id=new_id(), approved=True, created_at=now_iso())
+    await db.reviews.insert_one(doc)
+    doc.pop("_id", None)
+    return doc
+
+
+@api.get("/reviews/featured")
+async def featured_reviews():
+    return await db.reviews.find({"approved": True, "featured": True}, {"_id": 0}).sort("created_at", -1).to_list(3)
 
 
 @api.get("/reviews")
@@ -264,13 +290,19 @@ async def admin_reviews(user=Depends(current_admin)):
 
 
 class ApproveIn(BaseModel):
-    approved: bool
+    approved: Optional[bool] = None
+    featured: Optional[bool] = None
 
 
 @api.patch("/admin/reviews/{rid}")
 async def approve_review(rid: str, body: ApproveIn, user=Depends(current_admin)):
-    await db.reviews.update_one({"id": rid}, {"$set": {"approved": body.approved}})
-    return {"id": rid, "approved": body.approved}
+    changes = body.model_dump(exclude_none=True)
+    if not changes:
+        raise HTTPException(400, "Nothing to update")
+    r = await db.reviews.update_one({"id": rid}, {"$set": changes})
+    if not r.matched_count:
+        raise HTTPException(404, "Not found")
+    return {"id": rid, **changes}
 
 
 @api.delete("/admin/reviews/{rid}")
