@@ -1,17 +1,16 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { MaskLines } from "../Reveal";
-import { IMG } from "../../data/content";
+import { HeroVideo } from "./HeroVideo";
 import { useReserve } from "../ReserveProvider";
 
 export const Hero = () => {
   const { openReserve } = useReserve();
   return (
     <section className="relative min-h-[100svh] overflow-hidden" data-testid="hero-section">
-      <motion.img src={IMG.hero} alt="Villa Rêve Noir infinity pool at twilight" className="absolute inset-0 h-full w-full object-cover"
-        initial={{ scale: 1.08 }} animate={{ scale: 1 }} transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }} />
-      <div className="absolute inset-0 bg-gradient-to-t from-[var(--noir)] via-[#0e1012]/20 to-[#0e1012]/10" />
-      <div className="relative min-h-[100svh] mx-auto max-w-[1600px] px-6 lg:px-12 flex flex-col justify-end pt-32 pb-16 sm:pb-24">
+      <HeroVideo />
+      <div className="absolute inset-0 bg-gradient-to-t from-[var(--noir)] via-[#0e1012]/35 to-[#0e1012]/25 pointer-events-none" />
+      <div className="relative min-h-[100svh] mx-auto max-w-[1600px] px-6 lg:px-12 sm:pr-20 lg:pr-28 flex flex-col justify-end pt-32 pb-16 sm:pb-24">
         <h1 data-testid="hero-title" className="font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-[var(--bone)] max-w-4xl">
           <MaskLines delay={0.2} stagger={0.12} lines={["A private four-bedroom", "oceanfront villa in Anguilla"]} />
         </h1>
