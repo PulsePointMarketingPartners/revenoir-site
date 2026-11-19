@@ -6,7 +6,6 @@ import { Footer } from "./components/Footer";
 import { SmoothScroll } from "./components/SmoothScroll";
 import { ReserveProvider } from "./components/ReserveProvider";
 import { AuthProvider } from "./components/AuthProvider";
-import { Preloader } from "./components/Preloader";
 import Home from "./pages/Home";
 import Gallery from "./pages/Gallery";
 import Rates from "./pages/Rates";
@@ -42,16 +41,15 @@ const Shell = () => {
 
 function App() {
   return (
-    <div className="App grain">
+    <div className="App">
       <BrowserRouter>
         <AuthProvider>
           <ReserveProvider>
-            <Preloader />
             <Shell />
           </ReserveProvider>
         </AuthProvider>
       </BrowserRouter>
-      <Toaster theme="dark" position="bottom-center" toastOptions={{ style: { background: "#131518", border: "1px solid rgba(236,226,208,0.15)", color: "#ece2d0", borderRadius: 0 } }} />
+      <Toaster theme="dark" position="bottom-center" toastOptions={{ style: { background: "#15181b", border: "1px solid rgba(243,244,242,0.15)", color: "#f3f4f2", borderRadius: 0 } }} />
     </div>
   );
 }

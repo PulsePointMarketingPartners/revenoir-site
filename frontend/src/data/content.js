@@ -33,7 +33,7 @@ export const NAV = [
 
 export const DETAILS = [
   "Indoor space of 7,200 sq.ft. with multiple decks and patios",
-  "Main floor: 3 suites — one king and two queen",
+  "Main floor: 3 suites, one king and two queen",
   "Entire upper floor: one king bed, his & her bathrooms & kitchenette",
   "5 spa-quality marble bathrooms throughout the property",
   "Double sinks, soaking tub and walk-in showers",
@@ -66,12 +66,12 @@ export const SERVICES = [
   {
     title: "Villa Management",
     img: IMG.living,
-    text: "Our dedicated team is on hand to help customize and add to your stay, so that every moment is distinctly yours — concierge & guest service, housekeeper, pool maintenance and landscaper.",
+    text: "Our dedicated team is on hand to help customize and add to your stay: concierge and guest service, housekeeper, pool maintenance and landscaper.",
   },
   {
     title: "Private Chef",
     img: IMG.dining,
-    text: "Invite our chef to craft a tailored menu specifically for your group — breakfast, lunch or dinner. This service is not included in the standard package.",
+    text: "Invite our chef to craft a tailored menu for your group: breakfast, lunch or dinner. This service is not included in the standard package.",
   },
   {
     title: "Spa Services",
@@ -113,5 +113,3 @@ export function seasonFor(iso) {
   if ((md >= 106 && md <= 414) || (md >= 1115 && md <= 1214)) return SEASONS[0];
   return SEASONS[1];
 }
-
-export const MARQUEE = ["Black Garden", "Anguilla", "Four ocean suites", "7,200 sq ft", "Full-lap infinity pool", "Private concierge", "Built 2024", "Eight guests"];

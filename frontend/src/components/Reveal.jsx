@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1];
 
-export const introDelay = () => (performance.now() < 2600 ? 1.55 : 0.15);
+export const introDelay = () => 0.15;
 
 export const Reveal = ({ children, delay = 0, y = 28, className = "", as = "div", ...rest }) => {
   const M = motion[as] || motion.div;
@@ -12,7 +12,7 @@ export const Reveal = ({ children, delay = 0, y = 28, className = "", as = "div"
       initial={{ opacity: 0.35, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 1.1, delay, ease: EASE }}
+      transition={{ duration: 0.8, delay, ease: EASE }}
       {...rest}
     >
       {children}
@@ -51,9 +51,9 @@ export const ClipImage = ({ src, alt, className = "", imgClass = "", testId }) =
       src={src}
       alt={alt}
       loading="lazy"
-      className={`h-full w-full object-cover transition-transform duration-[1.6s] ease-out hover:scale-[1.04] ${imgClass}`}
-      variants={{ hidden: { scale: 1.18, opacity: 0.6 }, show: { scale: 1, opacity: 1 } }}
-      transition={{ duration: 1.6, ease: EASE }}
+      className={`h-full w-full object-cover ${imgClass}`}
+      variants={{ hidden: { opacity: 0.6 }, show: { opacity: 1 } }}
+      transition={{ duration: 1, ease: EASE }}
     />
   </motion.div>
 );

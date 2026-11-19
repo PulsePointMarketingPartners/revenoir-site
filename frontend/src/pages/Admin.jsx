@@ -8,7 +8,7 @@ import { useAuth } from "../components/AuthProvider";
 
 const fmt = (s) => (s ? new Date(s).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) : "");
 const Empty = ({ t }) => <p className="text-[var(--mist)] py-10">{t}</p>;
-const Th = ({ children }) => <th className="text-left font-mono text-[11px] tracking-[0.2em] uppercase text-[var(--mist)] font-normal py-3 pr-6">{children}</th>;
+const Th = ({ children }) => <th className="text-left font-mono text-xs tracking-[0.2em] uppercase text-[var(--mist)] font-normal py-3 pr-6">{children}</th>;
 
 const Reservations = ({ rows, reload }) => {
   const setStatus = async (id, status) => {
@@ -75,7 +75,7 @@ const Availability = ({ rows, reload }) => {
         <button data-testid="admin-block-date-button" className="bg-[var(--bone)] text-[var(--noir)] py-4 font-mono text-xs tracking-[0.25em] uppercase hover:bg-[var(--gold)] transition-colors">Block dates</button>
       </form>
       <div className="space-y-3" data-testid="admin-blocks-list">
-        {!rows.length && <Empty t="No booked dates yet — the public calendar shows everything as available." />}
+        {!rows.length && <Empty t="No booked dates yet. The public calendar shows every date as available." />}
         {rows.map((b) => (
           <div key={b.id} className="flex items-center justify-between border border-[var(--line)] px-5 py-4" data-testid={`admin-block-${b.id}`}>
             <div><p className="text-[var(--bone)]">{b.start} → {b.end}</p>{b.note && <p className="text-xs text-[var(--mist)] mt-1">{b.note}</p>}</div>
@@ -95,11 +95,11 @@ const ReviewsAdmin = ({ rows, reload }) => {
     <div className="space-y-4" data-testid="admin-reviews-list">
       {rows.map((r) => (
         <div key={r.id} className="border border-[var(--line)] p-6" data-testid={`admin-review-${r.id}`}>
-          <div className="flex justify-between gap-4"><p className="text-[var(--bone)]">{r.name} · {r.rating}★ {r.location && `· ${r.location}`}</p><span className={`font-mono text-[11px] uppercase tracking-[0.2em] ${r.approved ? "text-[var(--tide)]" : "text-[var(--gold)]"}`}>{r.approved ? "Published" : "Awaiting approval"}</span></div>
+          <div className="flex justify-between gap-4"><p className="text-[var(--bone)]">{r.name} · {r.rating}★ {r.location && `· ${r.location}`}</p><span className={`font-mono text-xs uppercase tracking-[0.2em] ${r.approved ? "text-[var(--tide)]" : "text-[var(--gold)]"}`}>{r.approved ? "Published" : "Awaiting approval"}</span></div>
           <p className="mt-3 text-[var(--stone)]">{r.text}</p>
           <div className="mt-4 flex gap-3">
-            <button onClick={() => approve(r.id, !r.approved)} data-testid={`admin-review-toggle-${r.id}`} className="border border-[var(--line)] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] hover:border-[var(--gold)]">{r.approved ? "Unpublish" : "Approve"}</button>
-            <button onClick={() => del(r.id)} data-testid={`admin-review-delete-${r.id}`} className="border border-[var(--line)] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] hover:border-red-400">Delete</button>
+            <button onClick={() => approve(r.id, !r.approved)} data-testid={`admin-review-toggle-${r.id}`} className="border border-[var(--line)] px-4 py-2 font-mono text-xs uppercase tracking-[0.2em] hover:border-[var(--gold)]">{r.approved ? "Unpublish" : "Approve"}</button>
+            <button onClick={() => del(r.id)} data-testid={`admin-review-delete-${r.id}`} className="border border-[var(--line)] px-4 py-2 font-mono text-xs uppercase tracking-[0.2em] hover:border-red-400">Delete</button>
           </div>
         </div>
       ))}
@@ -122,13 +122,13 @@ export default function Admin() {
   return (
     <main className="mx-auto max-w-[1600px] px-6 lg:px-12 pt-32 pb-24 min-h-screen" data-testid="admin-dashboard">
       <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
-        <div><p className="eyebrow">Owner portal</p><h1 className="mt-4 font-display text-5xl text-[var(--bone)]">Inbox</h1></div>
-        <button onClick={logout} data-testid="admin-logout-button" className="border border-[var(--line)] px-5 py-3 font-mono text-[11px] uppercase tracking-[0.2em] hover:border-[var(--gold)]">Sign out</button>
+        <div><h1 className="font-display text-4xl text-[var(--bone)]">Owner inbox</h1></div>
+        <button onClick={logout} data-testid="admin-logout-button" className="border border-[var(--line)] px-5 py-3 font-mono text-xs uppercase tracking-[0.2em] hover:border-[var(--gold)]">Sign out</button>
       </div>
       <Tabs defaultValue="res">
         <TabsList className="h-auto flex flex-wrap justify-start gap-2 bg-transparent p-0 mb-10">
           {tabs.map(([k, l, n]) => (
-            <TabsTrigger key={k} value={k} data-testid={`admin-tab-${k}`} className="border border-[var(--line)] px-5 py-3 font-mono text-[11px] tracking-[0.2em] uppercase text-[var(--stone)] data-[state=active]:bg-[var(--bone)] data-[state=active]:text-[var(--noir)]">{l}{n > 0 && <span className="ml-2 text-[var(--gold)]">{n}</span>}</TabsTrigger>
+            <TabsTrigger key={k} value={k} data-testid={`admin-tab-${k}`} className="border border-[var(--line)] px-5 py-3 font-mono text-xs tracking-[0.2em] uppercase text-[var(--stone)] data-[state=active]:bg-[var(--bone)] data-[state=active]:text-[var(--noir)]">{l}{n > 0 && <span className="ml-2 text-[var(--gold)]">{n}</span>}</TabsTrigger>
           ))}
         </TabsList>
         <TabsContent value="res"><Reservations rows={data.res} reload={load} /></TabsContent>

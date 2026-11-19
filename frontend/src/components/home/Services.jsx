@@ -5,16 +5,15 @@ import { SERVICES } from "../../data/content";
 
 const Row = ({ s, i, open, onToggle }) => (
   <div className="border-t border-[var(--line)]" data-testid={`service-row-${i}`}>
-    <button onClick={onToggle} data-testid={`service-toggle-${i}`} className="group w-full flex items-center gap-6 py-8 text-left">
-      <span className="font-mono text-xs text-[var(--gold)] w-8">0{i + 1}</span>
-      <span className={`font-display text-4xl sm:text-6xl flex-1 transition-[color,transform] duration-700 group-hover:translate-x-3 ${open ? "text-[var(--gold)] italic" : "text-[var(--bone)]"}`}>{s.title}</span>
-      <Plus className={`h-5 w-5 text-[var(--bone)] transition-transform duration-500 ${open ? "rotate-45" : ""}`} />
+    <button onClick={onToggle} aria-expanded={open} data-testid={`service-toggle-${i}`} className="w-full flex items-center justify-between gap-6 py-7 text-left">
+      <span className={`font-display text-2xl sm:text-3xl transition-colors duration-300 ${open ? "text-[var(--gold)]" : "text-[var(--bone)]"}`}>{s.title}</span>
+      <Plus className={`h-5 w-5 text-[var(--bone)] transition-transform duration-300 ${open ? "rotate-45" : ""}`} />
     </button>
     <AnimatePresence initial={false}>
       {open && (
-        <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }} className="overflow-hidden">
-          <div className="grid md:grid-cols-[1fr_1.1fr] gap-8 pb-10 md:pl-14">
-            <p className="text-base text-[var(--stone)] leading-relaxed max-w-lg">{s.text}</p>
+        <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} transition={{ duration: 0.45, ease: [0.4, 0, 0.2, 1] }} className="overflow-hidden">
+          <div className="pb-8 grid gap-6">
+            <p className="text-base text-[var(--stone)] leading-relaxed max-w-xl">{s.text}</p>
             <img src={s.img} alt={s.title} loading="lazy" className="w-full aspect-[16/10] object-cover lg:hidden" />
           </div>
         </motion.div>
@@ -25,24 +24,22 @@ const Row = ({ s, i, open, onToggle }) => (
 
 export const Services = () => {
   const [open, setOpen] = useState(0);
+  const shown = SERVICES[open < 0 ? 0 : open];
   return (
     <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-28 lg:py-40" data-testid="services-section">
-      <div className="grid lg:grid-cols-12 gap-14">
-        <div className="lg:col-span-7">
-          <p className="eyebrow">04 — At your service</p>
-          <h2 className="mt-6 mb-14 font-display text-4xl sm:text-5xl text-[var(--bone)]">A dedicated team, <em>quietly present.</em></h2>
+      <div className="grid lg:grid-cols-12 gap-12">
+        <div className="lg:col-span-6">
+          <h2 className="font-display text-3xl sm:text-4xl text-[var(--bone)]">Services</h2>
+          <p className="mt-5 mb-12 text-base text-[var(--stone)] max-w-lg leading-relaxed">Our team meets you at the villa and arranges what you need during your stay. Chef and spa services are booked separately.</p>
           {SERVICES.map((s, i) => <Row key={s.title} s={s} i={i} open={open === i} onToggle={() => setOpen(open === i ? -1 : i)} />)}
           <div className="border-t border-[var(--line)]" />
         </div>
-        <div className="hidden lg:block lg:col-span-5">
-          <div className="sticky top-32 aspect-[3/4] overflow-hidden" data-testid="services-spotlight">
-            {SERVICES.map((s, i) => (
-              <motion.img key={s.title} src={s.img} alt="" className="absolute inset-0 h-full w-full object-cover"
-                initial={false}
-                animate={{ clipPath: open === i ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)", scale: open === i ? 1 : 1.15 }}
-                transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }} />
-            ))}
-            {open < 0 && <img src={SERVICES[0].img} alt="" className="absolute inset-0 h-full w-full object-cover opacity-50" />}
+        <div className="hidden lg:block lg:col-span-6">
+          <div className="sticky top-32 aspect-[4/5] overflow-hidden" data-testid="services-spotlight">
+            <AnimatePresence initial={false}>
+              <motion.img key={shown.title} src={shown.img} alt={shown.title} className="absolute inset-0 h-full w-full object-cover"
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }} />
+            </AnimatePresence>
           </div>
         </div>
       </div>

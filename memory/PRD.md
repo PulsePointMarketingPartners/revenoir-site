@@ -26,6 +26,9 @@ User choices: reuse villa's own photos & text; reservation requests saved + emai
 
 ## Implemented (2026-11-19)
 - All above; hero overlap on short viewports fixed (hero grows instead of sliding under header)
+- Design-rules pass: removed marquee, preloader, grain, glass blur, hover zooms, numbered labels, kickers, italic serif, cream palette, giant stats, em dashes in site copy; new palette ink/white/sea-teal, Tenor Sans headings, 16px body; rates as rows, amenities as columns
+- Intro photo reframed: terrace photo beside text, aerial as full-width 21:9 band with captions
+- Google reviews section (/api/google-reviews, Places API New, 24h Mongo cache) — hidden until GOOGLE_MAPS_API_KEY is added (user skipped key)
 
 ## Backlog
 - P1: Guest auto-confirmation email; season-specific price display once owner shares rates

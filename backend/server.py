@@ -11,6 +11,7 @@ from datetime import datetime, timezone, timedelta, date
 from typing import Literal, Optional
 
 import bcrypt
+import httpx
 import jwt
 from fastapi import FastAPI, APIRouter, HTTPException, Request, Response, Depends
 from starlette.middleware.cors import CORSMiddleware
@@ -276,6 +277,58 @@ async def approve_review(rid: str, body: ApproveIn, user=Depends(current_admin))
 async def delete_review(rid: str, user=Depends(current_admin)):
     await db.reviews.delete_one({"id": rid})
     return {"ok": True}
+
+
+# ---------- google reviews ----------
+PLACES_URL = "https://places.googleapis.com/v1"
+PLACE_QUERY = "Villa Rêve Noir Anguilla"
+
+
+def _google_review(r: dict) -> dict:
+    text = r.get("text") or {}
+    author = r.get("authorAttribution") or {}
+    return {"author": author.get("displayName"), "authorUri": author.get("uri"), "photo": author.get("photoUri"),
+            "rating": r.get("rating"), "text": text.get("text") if isinstance(text, dict) else text,
+            "relativeTime": r.get("relativePublishTimeDescription"), "googleMapsUri": r.get("googleMapsUri")}
+
+
+async def _fetch_google_place(key: str) -> dict:
+    headers = {"Content-Type": "application/json", "X-Goog-Api-Key": key}
+    async with httpx.AsyncClient(timeout=15) as hc:
+        s = await hc.post(f"{PLACES_URL}/places:searchText", json={"textQuery": PLACE_QUERY, "languageCode": "en"},
+                          headers={**headers, "X-Goog-FieldMask": "places.id,places.displayName"})
+        s.raise_for_status()
+        places = s.json().get("places", [])
+        if not places:
+            raise HTTPException(404, "Place not found on Google")
+        d = await hc.get(f"{PLACES_URL}/places/{places[0]['id']}",
+                         headers={**headers, "X-Goog-FieldMask": "id,displayName,rating,userRatingCount,reviews,googleMapsUri"})
+        d.raise_for_status()
+        p = d.json()
+    return {"placeId": p.get("id"), "name": (p.get("displayName") or {}).get("text"), "rating": p.get("rating"),
+            "reviewCount": p.get("userRatingCount"), "googleMapsUri": p.get("googleMapsUri"),
+            "reviews": [_google_review(r) for r in p.get("reviews", [])]}
+
+
+@api.get("/google-reviews")
+async def google_reviews():
+    key = os.environ.get("GOOGLE_MAPS_API_KEY")
+    if not key:
+        return {"configured": False}
+    now = datetime.now(timezone.utc)
+    cached = await db.google_cache.find_one({"query": PLACE_QUERY}, {"_id": 0})
+    if cached and cached.get("expires_at", "") > now.isoformat():
+        return {"configured": True, **cached["data"]}
+    try:
+        data = await _fetch_google_place(key)
+    except (httpx.HTTPError, HTTPException) as e:
+        logger.error(f"Google Places fetch failed: {e}")
+        if cached:
+            return {"configured": True, **cached["data"]}
+        raise HTTPException(502, "Google reviews are unavailable right now")
+    await db.google_cache.replace_one({"query": PLACE_QUERY}, {"query": PLACE_QUERY, "data": data, "fetched_at": now.isoformat(),
+                                      "expires_at": (now + timedelta(hours=24)).isoformat()}, upsert=True)
+    return {"configured": True, **data}
 
 
 @api.get("/")
