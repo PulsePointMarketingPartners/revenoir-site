@@ -31,6 +31,7 @@ User choices: reuse villa's own photos & text; reservation requests saved + emai
 - Guest confirmation email (render_guest_confirmation) sent to the guest after each reservation request; max 3 per address per 24h
 - Room-by-room tour on /gallery#rooms (4 bedrooms + matching bath photo, captions describe only what's visible; suite names not confirmed by owner); linked from home Details
 - Featured guest quotes on home ("From our guests"), hidden until owner adds reviews via portal → Reviews → "Add a review from Google" (auto-published + featured) or features an approved site review
+- Date selection fix: native date inputs replaced by a tap-to-select range calendar (shared AvailabilityCalendar) in the reservation drawer and on Rates; booked/past days disabled, departure allowed on a booked block's first day, ranges spanning booked dates restart; Rates "Request these dates" pre-fills the drawer
 - Palette changed (user request): black #0b0b0b, white #faf8f3, ivory #f1ece2 (Amenities + guest quotes sections via .theme-ivory), smoked-bronze accent #a8865c (#7d5f3c on ivory); no blue
 - Room-by-room tour removed (user request)
 - Rates: original site lists no prices, only "Daily rate: Inquire for pricing" — restored exact wording; awaiting real nightly rates from owner

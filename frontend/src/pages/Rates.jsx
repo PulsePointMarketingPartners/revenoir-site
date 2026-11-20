@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { PageHero } from "../components/PageHero";
 import { Reveal } from "../components/Reveal";
 import { AvailabilityCalendar } from "../components/AvailabilityCalendar";
@@ -23,6 +24,7 @@ const SeasonRow = ({ s, onReserve }) => (
 
 export default function Rates() {
   const { openReserve } = useReserve();
+  const [range, setRange] = useState({ start: "", end: "" });
   return (
     <main data-testid="rates-page">
       <PageHero testId="rates-hero" img={IMG.pool} lines={["Rates and availability"]}
@@ -35,11 +37,15 @@ export default function Rates() {
       </section>
       <section className="border-y border-[var(--line)] bg-[var(--noir-2)] py-24">
         <div className="mx-auto max-w-[1600px] px-6 lg:px-12">
-          <h2 className="mb-12 font-display text-3xl sm:text-4xl text-[var(--bone)]">Availability</h2>
-          <AvailabilityCalendar />
-          <button onClick={() => openReserve()} data-testid="rates-reserve-button" className="mt-14 bg-[var(--bone)] text-[var(--noir)] px-7 py-4 font-mono text-xs tracking-[0.18em] uppercase hover:bg-[var(--gold)] transition-colors duration-300">
-            Request your dates
-          </button>
+          <h2 className="font-display text-3xl sm:text-4xl text-[var(--bone)]">Availability</h2>
+          <p className="mt-4 mb-12 text-base text-[var(--stone)]">Tap your arrival date, then your departure date.</p>
+          <AvailabilityCalendar value={range} onChange={setRange} />
+          <div className="mt-14 flex flex-wrap items-center gap-6">
+            <button onClick={() => openReserve(range.start && range.end ? { check_in: range.start, check_out: range.end } : {})} data-testid="rates-reserve-button" className="bg-[var(--bone)] text-[var(--noir)] px-7 py-4 font-mono text-xs tracking-[0.18em] uppercase hover:bg-[var(--gold)] transition-colors duration-300">
+              {range.start && range.end ? "Request these dates" : "Request your dates"}
+            </button>
+            {range.start && <p className="text-base text-[var(--stone)]" data-testid="rates-selected-range">{range.start}{range.end ? ` to ${range.end}` : ", now choose departure"}</p>}
+          </div>
         </div>
       </section>
       <section className="mx-auto max-w-[1100px] px-6 lg:px-12 py-24" data-testid="policies-section">

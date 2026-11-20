@@ -5,9 +5,10 @@ import { toast } from "sonner";
 import { http, errMsg, asList } from "../lib/api";
 import { seasonFor, IMG } from "../data/content";
 import { getLenis } from "./SmoothScroll";
+import { AvailabilityCalendar } from "./AvailabilityCalendar";
 
 const EMPTY = { first_name: "", last_name: "", email: "", phone: "", check_in: "", check_out: "", guests: 2, message: "" };
-const today = () => new Date().toISOString().slice(0, 10);
+const fmtDay = (k) => (k ? new Date(`${k}T12:00:00`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }) : "");
 
 const Field = ({ label, children }) => (
   <label className="block">
@@ -65,6 +66,7 @@ export const ReservationModal = ({ open, onClose, preset }) => {
 
   const submit = async (e) => {
     e.preventDefault();
+    if (!form.check_in || !form.check_out) { toast.error("Please choose your arrival and departure dates on the calendar."); return; }
     setSending(true);
     try {
       await http.post("/reservations", { ...form, guests: Number(form.guests) });
@@ -85,7 +87,7 @@ export const ReservationModal = ({ open, onClose, preset }) => {
           <motion.aside
             data-testid="reservation-modal"
             data-lenis-prevent
-            className="relative h-full w-full max-w-[1040px] overflow-y-auto bg-[var(--noir)] border-l border-[var(--line)] grid lg:grid-cols-[1fr_1.35fr]"
+            className="relative h-full w-full max-w-[1180px] overflow-y-auto bg-[var(--noir)] border-l border-[var(--line)] grid lg:grid-cols-[0.6fr_1.6fr]"
             initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
             transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
           >
@@ -102,7 +104,7 @@ export const ReservationModal = ({ open, onClose, preset }) => {
               {done ? (
                 <div data-testid="reservation-success" className="mt-12">
                   <p className="font-display text-2xl text-[var(--bone)]">Thank you, {form.first_name}.</p>
-                  <p className="mt-4 text-[var(--stone)] max-w-md">Your request for {form.check_in} → {form.check_out} has reached our team. A confirmation is on its way to {form.email}, and we'll reply personally with availability and rates.</p>
+                  <p className="mt-4 text-[var(--stone)] max-w-md">Your request for {fmtDay(form.check_in)} to {fmtDay(form.check_out)} has reached our team. A confirmation is on its way to {form.email}, and we'll reply personally with availability and rates.</p>
                   <button onClick={onClose} data-testid="reservation-success-close" className="mt-10 eyebrow link-line">Return to the villa</button>
                 </div>
               ) : (
@@ -112,8 +114,13 @@ export const ReservationModal = ({ open, onClose, preset }) => {
                     <Field label="Last name"><input required className="field" value={form.last_name} onChange={set("last_name")} data-testid="reservation-form-lastname" /></Field>
                     <Field label="Email"><input required type="email" className="field" value={form.email} onChange={set("email")} data-testid="reservation-form-email" /></Field>
                     <Field label="Phone"><input className="field" value={form.phone} onChange={set("phone")} data-testid="reservation-form-phone" /></Field>
-                    <Field label="Arrival"><input required type="date" min={today()} className="field" value={form.check_in} onChange={set("check_in")} data-testid="reservation-form-checkin" /></Field>
-                    <Field label="Departure"><input required type="date" min={form.check_in || today()} className="field" value={form.check_out} onChange={set("check_out")} data-testid="reservation-form-checkout" /></Field>
+                  </div>
+                  <div data-testid="reservation-date-picker">
+                    <div className="grid grid-cols-2 gap-7 mb-6">
+                      <div><span className="field-label">Arrival</span><p className="field" data-testid="reservation-form-checkin">{fmtDay(form.check_in) || <span className="text-[#8f887c]">Select on calendar</span>}</p></div>
+                      <div><span className="field-label">Departure</span><p className="field" data-testid="reservation-form-checkout">{fmtDay(form.check_out) || <span className="text-[#8f887c]">{form.check_in ? "Now pick departure" : "Select on calendar"}</span>}</p></div>
+                    </div>
+                    <AvailabilityCalendar count={2} value={{ start: form.check_in, end: form.check_out }} onChange={({ start, end }) => setForm((f) => ({ ...f, check_in: start, check_out: end }))} />
                   </div>
                   <StayHint form={form} blocks={blocks} />
                   <Field label="Guests (max 8)">
