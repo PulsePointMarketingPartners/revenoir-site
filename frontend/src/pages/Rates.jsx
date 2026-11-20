@@ -17,7 +17,7 @@ const SeasonRow = ({ s, onReserve }) => (
     <div className="md:col-span-2 md:text-right">
       <p className="field-label">Daily rate</p>
       <p className="mt-1 text-base text-[var(--bone)]">Inquire for pricing</p>
-      <button onClick={onReserve} data-testid={`rates-card-${s.key}-inquire`} className="mt-2 eyebrow link-line">Inquire</button>
+      <button onClick={onReserve} data-testid={`rates-card-${s.key}-inquire`} className="tap mt-2 eyebrow link-line">Inquire</button>
     </div>
   </Reveal>
 );

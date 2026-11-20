@@ -40,7 +40,7 @@ export function BlogPost() {
     <main data-testid="blog-post-page">
       <PageHero testId="post-hero" img={post.image} lines={[post.title]} intro={fmtDate(post.date)} />
       <article className="mx-auto max-w-[680px] px-6 py-20 space-y-6" data-testid="post-body">
-        <Link to="/blog" data-testid="post-back-link" className="inline-flex items-center gap-2 eyebrow text-[var(--bone)] mb-8"><ArrowLeft className="h-3.5 w-3.5" /> Journal</Link>
+        <Link to="/blog" data-testid="post-back-link" className="tap inline-flex items-center gap-2 eyebrow text-[var(--bone)] mb-8"><ArrowLeft className="h-3.5 w-3.5" /> Journal</Link>
         {post.blocks.map((b, i) => <Block key={i} b={b} />)}
         <Reveal className="mt-16 border-t border-[var(--line)] pt-10">
           <p className="font-display text-2xl text-[var(--bone)]">Planning a stay?</p>

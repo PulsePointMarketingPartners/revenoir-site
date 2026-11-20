@@ -73,6 +73,9 @@ p, li { text-wrap: pretty; }
 }
 .link-line:hover::after, .link-line.active::after { transform: scaleX(1); transform-origin: left; }
 
+.tap { position: relative; }
+.tap::before { content: ""; position: absolute; left: -4px; right: -4px; top: -12px; bottom: -12px; }
+
 .field {
     width: 100%;
     background: transparent;

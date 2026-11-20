@@ -10,7 +10,7 @@ import { GoogleReviews } from "../components/GoogleReviews";
 const Stars = ({ n, onSet, testId }) => (
   <div className="flex gap-1" data-testid={testId}>
     {[1, 2, 3, 4, 5].map((i) => (
-      <button type="button" key={i} disabled={!onSet} onClick={() => onSet?.(i)} data-testid={onSet ? `review-star-${i}` : undefined} aria-label={`${i} stars`}>
+      <button type="button" key={i} disabled={!onSet} onClick={() => onSet?.(i)} data-testid={onSet ? `review-star-${i}` : undefined} aria-label={`${i} stars`} className={onSet ? "h-11 w-11 grid place-items-center" : ""}>
         <Star className={`h-4 w-4 ${i <= n ? "fill-[var(--gold)] text-[var(--gold)]" : "text-[var(--mist)]"}`} />
       </button>
     ))}

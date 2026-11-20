@@ -18,12 +18,12 @@ export default function Gallery() {
         <div className="flex flex-wrap items-center justify-between gap-6 mb-12 border-b border-[var(--line)] pb-6">
           <div className="flex gap-8">
             {FILTERS.map(([k, l]) => (
-              <button key={k} onClick={() => setFilter(k)} data-testid={`gallery-filter-${k}`} className={`link-line font-mono text-xs tracking-[0.14em] uppercase ${filter === k ? "active text-[var(--bone)]" : "text-[var(--mist)] hover:text-[var(--bone)]"}`}>{l}</button>
+              <button key={k} onClick={() => setFilter(k)} data-testid={`gallery-filter-${k}`} className={`tap link-line font-mono text-xs tracking-[0.14em] uppercase ${filter === k ? "active text-[var(--bone)]" : "text-[var(--mist)] hover:text-[var(--bone)]"}`}>{l}</button>
             ))}
           </div>
           <span className="text-sm text-[var(--mist)]" data-testid="gallery-count">{items.length} photos</span>
         </div>
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 [&>*]:mb-4" data-testid="gallery-grid">
+        <div className="columns-2 lg:columns-3 gap-2 sm:gap-4 [&>*]:mb-2 sm:[&>*]:mb-4" data-testid="gallery-grid">
           {items.map((g, i) => (
             <motion.button key={g.src} onClick={() => setIdx(i)} data-testid={`gallery-item-${i}`}
               initial={{ opacity: 0.3, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.9 }}

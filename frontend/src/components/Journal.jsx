@@ -23,7 +23,7 @@ export const JournalTeaser = () => {
     <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-28 lg:py-40" data-testid="journal-teaser">
       <div className="flex items-end justify-between mb-14">
         <h2 className="font-display text-3xl sm:text-4xl text-[var(--bone)]">Journal</h2>
-        <Link to="/blog" data-testid="journal-all-link" className="hidden sm:inline-flex eyebrow text-[var(--bone)] link-line">All posts</Link>
+        <Link to="/blog" data-testid="journal-all-link" className="tap hidden sm:inline-flex eyebrow text-[var(--bone)] link-line">All posts</Link>
       </div>
       <div className="grid lg:grid-cols-12 gap-10">
         <div className="lg:col-span-7"><PostCard p={first} i={0} large /></div>

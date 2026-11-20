@@ -15,8 +15,27 @@ const Reservations = ({ rows, reload }) => {
     try { await http.patch(`/admin/reservations/${id}`, { status }); reload(); } catch (e) { toast.error(errMsg(e)); }
   };
   if (!rows.length) return <Empty t="No reservation requests yet." />;
+  const statusSelect = (r, suffix = "") => (
+    <select value={r.status} onChange={(e) => setStatus(r.id, e.target.value)} data-testid={`admin-reservation-status${suffix}-${r.id}`} className="bg-[var(--noir)] border border-[var(--line)] px-3 py-2 text-[var(--bone)]">
+      {["pending", "confirmed", "archived"].map((s) => <option key={s} value={s}>{s}</option>)}
+    </select>
+  );
   return (
-    <div className="overflow-x-auto" data-lenis-prevent>
+    <>
+    <div className="md:hidden space-y-4" data-testid="admin-reservations-cards">
+      {rows.map((r) => (
+        <div key={r.id} className="border border-[var(--line)] p-5 space-y-2 text-sm">
+          <p className="text-base text-[var(--bone)]">{r.first_name} {r.last_name}</p>
+          <a href={`mailto:${r.email}`} className="block text-[var(--gold)] break-all">{r.email}</a>
+          {r.phone && <a href={`tel:${r.phone}`} className="block text-[var(--stone)]">{r.phone}</a>}
+          <p className="text-[var(--stone)]">{r.check_in} to {r.check_out} · {r.guests} guests</p>
+          {r.message && <p className="text-[var(--stone)]">{r.message}</p>}
+          <p className="text-xs text-[var(--mist)]">Received {fmt(r.created_at)}</p>
+          <div className="pt-2">{statusSelect(r, "-m")}</div>
+        </div>
+      ))}
+    </div>
+    <div className="hidden md:block overflow-x-auto" data-lenis-prevent>
       <table className="w-full min-w-[900px] text-sm" data-testid="admin-reservations-table">
         <thead className="border-b border-[var(--line)]"><tr><Th>Received</Th><Th>Guest</Th><Th>Dates</Th><Th>Guests</Th><Th>Message</Th><Th>Status</Th></tr></thead>
         <tbody>
@@ -38,6 +57,7 @@ const Reservations = ({ rows, reload }) => {
         </tbody>
       </table>
     </div>
+    </>
   );
 };
 

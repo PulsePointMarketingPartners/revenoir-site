@@ -17,9 +17,9 @@ export const Footer = () => {
           </div>
           <div className="lg:col-span-3">
             <p className="field-label mb-6">Explore</p>
-            <ul className="space-y-3">
+            <ul className="space-y-6">
               {NAV.map((n) => (
-                <li key={n.to}><Link to={n.to} data-testid={`footer-${n.label.toLowerCase()}-link`} className="link-line text-[var(--stone)] hover:text-[var(--bone)]">{n.label}</Link></li>
+                <li key={n.to}><Link to={n.to} data-testid={`footer-${n.label.toLowerCase()}-link`} className="tap link-line text-[var(--stone)] hover:text-[var(--bone)]">{n.label}</Link></li>
               ))}
             </ul>
           </div>
@@ -34,7 +34,7 @@ export const Footer = () => {
         </div>
         <div className="mt-20 pt-6 border-t border-[var(--line)] flex flex-col sm:flex-row justify-between gap-3 text-sm text-[var(--mist)]">
           <span>© 2026 Villa Rêve Noir</span>
-          <Link to="/admin" data-testid="footer-admin-link" className="hover:text-[var(--bone)]">Owner login</Link>
+          <Link to="/admin" data-testid="footer-admin-link" className="tap self-start hover:text-[var(--bone)]">Owner login</Link>
         </div>
       </div>
     </footer>

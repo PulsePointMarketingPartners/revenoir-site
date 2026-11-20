@@ -68,7 +68,7 @@ export const GoogleReviews = () => {
           <div className="mt-3"><Stars n={data?.rating ?? 0} size="h-5 w-5" /></div>
           <p className="mt-3 text-base text-[var(--stone)]" data-testid="google-review-count">from {data?.reviewCount ?? 0} Google reviews</p>
           {data?.googleMapsUri && (
-            <a href={data.googleMapsUri} target="_blank" rel="noreferrer" data-testid="google-reviews-link" className="mt-8 inline-flex items-center gap-2 eyebrow link-line">
+            <a href={data.googleMapsUri} target="_blank" rel="noreferrer" data-testid="google-reviews-link" className="tap mt-8 inline-flex items-center gap-2 eyebrow link-line">
               Read all on Google <ArrowUpRight className="h-4 w-4" />
             </a>
           )}

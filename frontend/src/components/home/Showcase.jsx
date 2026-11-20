@@ -21,7 +21,7 @@ export const Showcase = () => (
           <h2 className="font-display text-3xl sm:text-4xl text-[var(--bone)]">Photos</h2>
           <p className="mt-5 text-base text-[var(--stone)] max-w-md leading-relaxed">Interiors, terraces and the coastline around Black Garden.</p>
         </Reveal>
-        <Link to="/gallery" data-testid="showcase-gallery-link" className="inline-flex items-center gap-2 eyebrow text-[var(--bone)] link-line self-start sm:self-auto">See all 92 photos <ArrowUpRight className="h-4 w-4" /></Link>
+        <Link to="/gallery" data-testid="showcase-gallery-link" className="tap inline-flex items-center gap-2 eyebrow text-[var(--bone)] link-line self-start sm:self-auto">See all 92 photos <ArrowUpRight className="h-4 w-4" /></Link>
       </div>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:auto-rows-[260px]">
         {PICS.map(([src, alt, span]) => (
