@@ -27,7 +27,8 @@ export const Quotes = () => {
   if (!list.length) return null;
   const [first, ...rest] = list;
   return (
-    <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-28 lg:py-36" data-testid="home-quotes">
+    <section className="theme-ivory" data-testid="home-quotes">
+      <div className="mx-auto max-w-[1600px] px-6 lg:px-12 py-28 lg:py-36">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
         <h2 className="font-display text-3xl sm:text-4xl text-[var(--bone)]">From our guests</h2>
         <a href={GOOGLE_URL} target="_blank" rel="noreferrer" data-testid="home-quotes-google-link" className="eyebrow link-line self-start sm:self-auto">All 11 reviews on Google</a>
@@ -35,6 +36,7 @@ export const Quotes = () => {
       <div className="grid lg:grid-cols-12 gap-12">
         <Quote q={first} big i={0} />
         <div className="lg:col-span-5 grid gap-12">{rest.map((q, i) => <Quote key={q.id} q={q} i={i + 1} />)}</div>
+      </div>
       </div>
     </section>
   );

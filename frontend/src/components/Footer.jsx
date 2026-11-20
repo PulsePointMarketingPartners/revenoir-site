@@ -6,7 +6,7 @@ import { useReserve } from "./ReserveProvider";
 export const Footer = () => {
   const { openReserve } = useReserve();
   return (
-    <footer className="relative bg-[#0a0b0d] border-t border-[var(--line)] overflow-hidden" data-testid="site-footer">
+    <footer className="relative bg-[#080808] border-t border-[var(--line)] overflow-hidden" data-testid="site-footer">
       <div className="mx-auto max-w-[1600px] px-6 lg:px-12 pt-24 pb-10">
         <div className="grid lg:grid-cols-12 gap-14">
           <div className="lg:col-span-6">

@@ -1,5 +1,3 @@
-import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
 import { Reveal, ClipImage } from "../Reveal";
 import { IMG, DETAILS } from "../../data/content";
 
@@ -19,6 +17,5 @@ export const Bento = () => (
       <ClipImage src={IMG.suite} alt="Primary suite on the upper floor" className="md:col-span-7 aspect-[16/10]" testId="bento-suite-image" />
       <ClipImage src={IMG.bath} alt="Marble bathroom with soaking tub" className="md:col-span-5 aspect-[16/10] md:aspect-auto" testId="bento-bath-image" />
     </div>
-    <Link to="/gallery#rooms" data-testid="bento-room-tour-link" className="mt-8 inline-flex items-center gap-2 eyebrow link-line">Take the room-by-room tour <ArrowUpRight className="h-4 w-4" /></Link>
   </section>
 );

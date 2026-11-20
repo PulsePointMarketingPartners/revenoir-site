@@ -40,7 +40,7 @@ export const Nav = () => {
 
   return (
     <>
-      <header className={`fixed top-0 inset-x-0 z-[75] transition-[background-color,border-color,padding] duration-500 border-b ${scrolled || open ? "bg-[var(--noir)] border-[var(--line)] py-4" : "bg-gradient-to-b from-[#0e1012]/90 via-[#0e1012]/50 to-transparent border-transparent py-6"}`}>
+      <header className={`fixed top-0 inset-x-0 z-[75] transition-[background-color,border-color,padding] duration-500 border-b ${scrolled || open ? "bg-[var(--noir)] border-[var(--line)] py-4" : "bg-gradient-to-b from-[#0b0b0b]/90 via-[#0b0b0b]/50 to-transparent border-transparent py-6"}`}>
         <div className="mx-auto max-w-[1600px] px-6 lg:px-12 flex items-center justify-between">
           <Logo onClick={() => setOpen(false)} />
           <nav className="hidden lg:flex items-center gap-10">
@@ -52,7 +52,7 @@ export const Nav = () => {
             ))}
           </nav>
           <div className="flex items-center gap-3">
-            <button onClick={() => openReserve()} data-testid="nav-reserve-button" className="hidden sm:inline-flex border border-[#f3f4f2]/50 px-5 py-3 font-mono text-xs tracking-[0.14em] uppercase text-[var(--bone)] hover:bg-[var(--bone)] hover:text-[var(--noir)] transition-colors duration-300">
+            <button onClick={() => openReserve()} data-testid="nav-reserve-button" className="hidden sm:inline-flex border border-[#faf8f3]/50 px-5 py-3 font-mono text-xs tracking-[0.14em] uppercase text-[var(--bone)] hover:bg-[var(--bone)] hover:text-[var(--noir)] transition-colors duration-300">
               Request dates
             </button>
             <button onClick={() => setOpen((o) => !o)} data-testid="mobile-menu-toggle" aria-label="Menu" className="lg:hidden h-11 w-11 grid place-items-center">

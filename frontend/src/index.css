@@ -3,15 +3,28 @@
 @tailwind utilities;
 
 :root {
-    --noir: #0e1012;
-    --noir-2: #15181b;
-    --noir-3: #1c2024;
-    --bone: #f3f4f2;
-    --stone: #c9ccce;
-    --mist: #9aa0a4;
-    --gold: #3aa7ab;
-    --tide: #3aa7ab;
-    --line: rgba(243, 244, 242, 0.14);
+    --noir: #0b0b0b;
+    --noir-2: #151413;
+    --noir-3: #1d1c1a;
+    --bone: #faf8f3;
+    --stone: #d8d1c4;
+    --mist: #a59d90;
+    --gold: #a8865c;
+    --tide: #a8865c;
+    --ivory: #f1ece2;
+    --line: rgba(250, 248, 243, 0.14);
+}
+
+.theme-ivory {
+    --noir: #f1ece2;
+    --noir-2: #f1ece2;
+    --bone: #0b0b0b;
+    --stone: #3a3631;
+    --mist: #5f594f;
+    --gold: #7d5f3c;
+    --line: rgba(11, 11, 11, 0.14);
+    background: var(--ivory);
+    color: var(--stone);
 }
 
 html.lenis, html.lenis body { height: auto; }
@@ -73,7 +86,7 @@ p, li { text-wrap: pretty; }
     color-scheme: dark;
 }
 .field:focus { border-color: var(--gold); }
-.field::placeholder { color: #8d9397; }
+.field::placeholder { color: #8f887c; }
 .field-label { font-family: "IBM Plex Sans", sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mist); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -82,25 +95,25 @@ p, li { text-wrap: pretty; }
 
 @layer base {
     :root {
-        --background: 220 12% 5%;
-        --foreground: 38 40% 87%;
-        --card: 220 10% 8%;
-        --card-foreground: 38 40% 87%;
-        --popover: 220 10% 8%;
-        --popover-foreground: 38 40% 87%;
-        --primary: 36 48% 70%;
-        --primary-foreground: 220 12% 5%;
-        --secondary: 220 10% 12%;
-        --secondary-foreground: 38 40% 87%;
-        --muted: 220 10% 12%;
-        --muted-foreground: 38 8% 63%;
-        --accent: 220 10% 14%;
-        --accent-foreground: 38 40% 87%;
+        --background: 0 0% 4%;
+        --foreground: 40 33% 97%;
+        --card: 30 4% 8%;
+        --card-foreground: 40 33% 97%;
+        --popover: 30 4% 8%;
+        --popover-foreground: 40 33% 97%;
+        --primary: 33 30% 51%;
+        --primary-foreground: 0 0% 4%;
+        --secondary: 30 4% 12%;
+        --secondary-foreground: 40 33% 97%;
+        --muted: 30 4% 12%;
+        --muted-foreground: 37 10% 61%;
+        --accent: 30 4% 14%;
+        --accent-foreground: 40 33% 97%;
         --destructive: 0 62.8% 50%;
         --destructive-foreground: 0 0% 98%;
         --border: 38 30% 85% / 0.12;
         --input: 38 30% 85% / 0.16;
-        --ring: 36 48% 70%;
+        --ring: 33 30% 51%;
         --radius: 0px;
     }
 }

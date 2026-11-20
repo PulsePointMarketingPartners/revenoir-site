@@ -14,8 +14,9 @@ const SeasonRow = ({ s, onReserve }) => (
       {s.notes.map((n) => <p key={n}>{n}</p>)}
     </div>
     <div className="md:col-span-2 md:text-right">
-      <p className="text-base text-[var(--stone)]">Rate on request</p>
-      <button onClick={onReserve} data-testid={`rates-card-${s.key}-inquire`} className="mt-2 eyebrow link-line">Ask for a quote</button>
+      <p className="field-label">Daily rate</p>
+      <p className="mt-1 text-base text-[var(--bone)]">Inquire for pricing</p>
+      <button onClick={onReserve} data-testid={`rates-card-${s.key}-inquire`} className="mt-2 eyebrow link-line">Inquire</button>
     </div>
   </Reveal>
 );
@@ -25,7 +26,7 @@ export default function Rates() {
   return (
     <main data-testid="rates-page">
       <PageHero testId="rates-hero" img={IMG.pool} lines={["Rates and availability"]}
-        intro="Daily rates depend on the season and length of stay. Send us your dates and we reply with a quote. We are quite accommodating." />
+        intro="Make Rêve Noir the only choice for your next luxurious, serene haven. Request a reservation for the most suitable time for your getaway. We are quite accommodating." />
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-24">
         <h2 className="font-display text-3xl sm:text-4xl text-[var(--bone)] mb-10">Seasons</h2>
         <div className="border-b border-[var(--line)]">

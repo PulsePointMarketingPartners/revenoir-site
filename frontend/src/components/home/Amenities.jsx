@@ -2,7 +2,7 @@ import { Reveal } from "../Reveal";
 import { AMENITIES } from "../../data/content";
 
 export const Amenities = () => (
-  <section className="bg-[var(--noir-2)] border-y border-[var(--line)] py-28 lg:py-36" data-testid="amenities-section">
+  <section className="theme-ivory border-y border-[var(--line)] py-28 lg:py-36" data-testid="amenities-section">
     <div className="mx-auto max-w-[1600px] px-6 lg:px-12 grid lg:grid-cols-12 gap-12">
       <Reveal className="lg:col-span-3">
         <h2 className="font-display text-3xl sm:text-4xl text-[var(--bone)]">Amenities</h2>

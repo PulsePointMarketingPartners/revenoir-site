@@ -9,7 +9,7 @@ export const Hero = () => {
   return (
     <section className="relative min-h-[100svh] overflow-hidden" data-testid="hero-section">
       <HeroVideo />
-      <div className="absolute inset-0 bg-gradient-to-t from-[var(--noir)] via-[#0e1012]/35 to-[#0e1012]/25 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[var(--noir)] via-[#0b0b0b]/35 to-[#0b0b0b]/25 pointer-events-none" />
       <div className="relative min-h-[100svh] mx-auto max-w-[1600px] px-6 lg:px-12 sm:pr-20 lg:pr-28 flex flex-col justify-end pt-32 pb-16 sm:pb-24">
         <h1 data-testid="hero-title" className="font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.08] text-[var(--bone)] max-w-4xl">
           <MaskLines delay={0.2} stagger={0.12} lines={["A private four-bedroom", "oceanfront villa in Anguilla"]} />
@@ -22,7 +22,7 @@ export const Hero = () => {
             <button onClick={() => openReserve()} data-testid="hero-reserve-cta" className="bg-[var(--bone)] text-[var(--noir)] px-7 py-4 font-mono text-xs tracking-[0.18em] uppercase hover:bg-[var(--gold)] transition-colors duration-300">
               Request your dates
             </button>
-            <Link to="/gallery" data-testid="hero-explore-gallery-cta" className="border border-[#f3f4f2]/50 px-7 py-4 font-mono text-xs tracking-[0.18em] uppercase text-[var(--bone)] hover:border-[var(--bone)] transition-colors duration-300">
+            <Link to="/gallery" data-testid="hero-explore-gallery-cta" className="border border-[#faf8f3]/50 px-7 py-4 font-mono text-xs tracking-[0.18em] uppercase text-[var(--bone)] hover:border-[var(--bone)] transition-colors duration-300">
               See the photos
             </Link>
           </div>

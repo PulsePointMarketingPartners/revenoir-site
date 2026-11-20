@@ -49,7 +49,7 @@ function App() {
           </ReserveProvider>
         </AuthProvider>
       </BrowserRouter>
-      <Toaster theme="dark" position="bottom-center" toastOptions={{ style: { background: "#15181b", border: "1px solid rgba(243,244,242,0.15)", color: "#f3f4f2", borderRadius: 0 } }} />
+      <Toaster theme="dark" position="bottom-center" toastOptions={{ style: { background: "#151413", border: "1px solid rgba(250,248,243,0.15)", color: "#faf8f3", borderRadius: 0 } }} />
     </div>
   );
 }

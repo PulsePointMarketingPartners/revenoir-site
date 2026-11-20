@@ -35,7 +35,7 @@ export const HeroVideo = () => {
         onClick={() => setPlaying((p) => !p)}
         data-testid="hero-video-toggle"
         aria-label={playing ? "Pause video" : "Play video"}
-        className="absolute z-10 right-6 lg:right-12 bottom-8 sm:bottom-12 h-11 w-11 grid place-items-center border border-[#f3f4f2]/40 text-[var(--bone)] hover:border-[var(--bone)] transition-colors duration-300"
+        className="absolute z-10 right-6 lg:right-12 bottom-8 sm:bottom-12 h-11 w-11 grid place-items-center border border-[#faf8f3]/40 text-[var(--bone)] hover:border-[var(--bone)] transition-colors duration-300"
       >
         {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
       </button>

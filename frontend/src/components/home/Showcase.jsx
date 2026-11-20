@@ -39,7 +39,7 @@ export const FinalCta = () => {
   return (
     <section className="relative overflow-hidden" data-testid="final-cta-section">
       <img src={IMG.twilight} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-[#0e1012]/70" />
+      <div className="absolute inset-0 bg-[#0b0b0b]/70" />
       <div className="relative mx-auto max-w-[1600px] w-full px-6 lg:px-12 py-32 lg:py-44">
         <h2 className="font-display text-4xl sm:text-5xl text-[var(--bone)] max-w-2xl">Plan your stay</h2>
         <p className="mt-6 max-w-lg text-base md:text-lg text-[var(--stone)] leading-relaxed">Tell us your dates and group size. Our team replies personally with availability and rates.</p>
