@@ -31,6 +31,7 @@ User choices: reuse villa's own photos & text; reservation requests saved + emai
 - Guest confirmation email (render_guest_confirmation) sent to the guest after each reservation request; max 3 per address per 24h
 - Room-by-room tour on /gallery#rooms (4 bedrooms + matching bath photo, captions describe only what's visible; suite names not confirmed by owner); linked from home Details
 - Featured guest quotes on home ("From our guests"), hidden until owner adds reviews via portal → Reviews → "Add a review from Google" (auto-published + featured) or features an approved site review
+- Fuchsia added as the accent (user request): #ee3d9c on black (#b0136a on ivory) for links, stars, open service titles, button hover and selected calendar dates; bronze #a8865c kept for booked dates
 - Rates (owner-provided, assumed USD): Low US$10,000, High US$20,000, Festive US$50,000 per night, shown on Rates; reservation drawer shows estimated villa rate (per-night by season) before 13% tax + 10% service
 - Mobile pass (390/768): no horizontal overflow on any page; enlarged tap areas (.tap) for small links, gallery filters, footer links, review stars; gallery 2 columns on phones; owner inbox reservations as cards on phones
 - Date selection fix: native date inputs replaced by a tap-to-select range calendar (shared AvailabilityCalendar) in the reservation drawer and on Rates; booked/past days disabled, departure allowed on a booked block's first day, ranges spanning booked dates restart; Rates "Request these dates" pre-fills the drawer

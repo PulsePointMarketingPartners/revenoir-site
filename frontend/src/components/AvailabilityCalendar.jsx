@@ -6,10 +6,10 @@ const DOW = ["M", "T", "W", "T", "F", "S", "S"];
 export const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 const dayClass = ({ booked, past, isEdge, inRange, selectable }) => {
-  if (isEdge) return "bg-[var(--bone)] text-[var(--noir)]";
-  if (booked) return "bg-[#a8865c]/20 text-[var(--gold)] line-through cursor-not-allowed";
+  if (isEdge) return "bg-[var(--gold)] text-[#0b0b0b]";
+  if (booked) return "bg-[#a8865c]/20 text-[var(--bronze)] line-through cursor-not-allowed";
   if (past) return "text-[#8a847a] cursor-not-allowed";
-  if (inRange) return "bg-white/15 text-[var(--bone)]";
+  if (inRange) return "bg-[#ee3d9c]/20 text-[var(--bone)]";
   return `text-[var(--stone)] ${selectable ? "hover:bg-white/10 cursor-pointer" : ""}`;
 };
 
@@ -76,7 +76,7 @@ export const AvailabilityCalendar = ({ value, onChange, count = 3 }) => {
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-[var(--stone)]">
           <span className="flex items-center gap-2"><span className="h-3 w-3 border border-[var(--line)]" />Available</span>
           <span className="flex items-center gap-2"><span className="h-3 w-3 bg-[#a8865c]/40" />Booked</span>
-          {selectable && <span className="flex items-center gap-2"><span className="h-3 w-3 bg-[var(--bone)]" />Your dates</span>}
+          {selectable && <span className="flex items-center gap-2"><span className="h-3 w-3 bg-[var(--gold)]" />Your dates</span>}
         </div>
         <div className="flex gap-2 shrink-0">
           <button type="button" disabled={offset === 0} onClick={() => setOffset((o) => Math.max(0, o - count))} data-testid="calendar-prev" aria-label="Previous months" className="h-11 w-11 grid place-items-center border border-[var(--line)] hover:border-[var(--gold)] disabled:opacity-30"><ArrowLeft className="h-4 w-4" /></button>
