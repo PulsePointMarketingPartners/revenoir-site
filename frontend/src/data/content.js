@@ -86,11 +86,12 @@ export const SERVICES = [
 ];
 
 export const SEASONS = [
-  { key: "high", name: "High Season", periods: ["January 6 – April 14", "November 15 – December 14"], min: "5 nights minimum", notes: [] },
-  { key: "low", name: "Low Season", periods: ["April 15 – November 14"], min: "4 nights minimum", notes: [] },
+  { key: "high", name: "High Season", rate: 20000, periods: ["January 6 – April 14", "November 15 – December 14"], min: "5 nights minimum", notes: [] },
+  { key: "low", name: "Low Season", rate: 10000, periods: ["April 15 – November 14"], min: "4 nights minimum", notes: [] },
   {
     key: "festive",
     name: "Festive Season",
+    rate: 50000,
     periods: ["December 15 – January 5"],
     min: "7 nights minimum",
     notes: ["7 nights for Christmas (departure by Dec 26/27)", "7 nights for New Year’s Eve", "A 10-night minimum stay is required if a booking spans both holidays"],
@@ -104,6 +105,20 @@ export const POLICIES = [
   { key: "checkin", label: "Check-in / Departure", body: ["Villa Rêve Noir will be available to guests at 4:00 p.m. on the day of arrival. Guests are asked to check out by 11:00 a.m. on the day of departure."] },
   { key: "general", label: "General", body: ["All services and amenities are subject to change without notice.", "Villa Rêve Noir is a non-smoking villa. Pets are not allowed. No exceptions."] },
 ];
+
+export const money = (n) => `US$${Number(n || 0).toLocaleString("en-US")}`;
+
+export function stayTotal(checkIn, checkOut) {
+  let total = 0;
+  const d = new Date(`${checkIn}T12:00:00`);
+  const end = new Date(`${checkOut}T12:00:00`);
+  while (d < end) {
+    const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    total += seasonFor(k)?.rate ?? 0;
+    d.setDate(d.getDate() + 1);
+  }
+  return total;
+}
 
 export function seasonFor(iso) {
   if (!iso) return null;

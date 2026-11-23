@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { toast } from "sonner";
 import { http, errMsg, asList } from "../lib/api";
-import { seasonFor, IMG } from "../data/content";
+import { seasonFor, IMG, stayTotal, money } from "../data/content";
 import { getLenis } from "./SmoothScroll";
 import { AvailabilityCalendar } from "./AvailabilityCalendar";
 
@@ -33,12 +33,13 @@ const StayHint = ({ form, blocks }) => {
     const nights = Math.round((new Date(form.check_out) - new Date(form.check_in)) / 86400000);
     const s = seasonFor(form.check_in);
     const clash = blocks.some((b) => form.check_in <= b.end && form.check_out > b.start);
-    return { nights, s, clash };
+    return { nights, s, clash, total: stayTotal(form.check_in, form.check_out) };
   }, [form.check_in, form.check_out, blocks]);
   if (!info) return null;
   return (
     <div data-testid="reservation-stay-hint" className="border-t border-[var(--line)] pt-4 text-base text-[var(--stone)]">
       <span className="text-[var(--bone)]">{info.nights} nights</span>, {info.s?.name}, {info.s?.min}
+      <p className="mt-2" data-testid="reservation-estimate">Estimated villa rate: <span className="text-[var(--bone)]">{money(info.total)}</span> before 13% tax and 10% service charge.</p>
       {info.clash && <p className="mt-2 text-[var(--gold)]">Some of these dates are already booked. We'll suggest the closest alternative.</p>}
     </div>
   );

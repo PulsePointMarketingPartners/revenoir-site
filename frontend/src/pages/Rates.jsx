@@ -3,7 +3,7 @@ import { PageHero } from "../components/PageHero";
 import { Reveal } from "../components/Reveal";
 import { AvailabilityCalendar } from "../components/AvailabilityCalendar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs";
-import { SEASONS, POLICIES, IMG } from "../data/content";
+import { SEASONS, POLICIES, IMG, money } from "../data/content";
 import { useReserve } from "../components/ReserveProvider";
 
 const SeasonRow = ({ s, onReserve }) => (
@@ -16,7 +16,7 @@ const SeasonRow = ({ s, onReserve }) => (
     </div>
     <div className="md:col-span-2 md:text-right">
       <p className="field-label">Daily rate</p>
-      <p className="mt-1 text-base text-[var(--bone)]">Inquire for pricing</p>
+      <p className="mt-1 font-display text-2xl text-[var(--bone)]" data-testid={`rates-card-${s.key}-price`}>{money(s.rate)}<span className="text-base text-[var(--mist)]"> / night</span></p>
       <button onClick={onReserve} data-testid={`rates-card-${s.key}-inquire`} className="tap mt-2 eyebrow link-line">Inquire</button>
     </div>
   </Reveal>
@@ -30,7 +30,8 @@ export default function Rates() {
       <PageHero testId="rates-hero" img={IMG.pool} lines={["Rates and availability"]}
         intro="Make Rêve Noir the only choice for your next luxurious, serene haven. Request a reservation for the most suitable time for your getaway. We are quite accommodating." />
       <section className="mx-auto max-w-[1600px] px-6 lg:px-12 py-24">
-        <h2 className="font-display text-3xl sm:text-4xl text-[var(--bone)] mb-10">Seasons</h2>
+        <h2 className="font-display text-3xl sm:text-4xl text-[var(--bone)]">Seasons</h2>
+        <p className="mt-4 mb-10 text-base text-[var(--stone)]">Rates are per night for exclusive use of the villa, in US dollars, before the 13% government tax and 10% service charge.</p>
         <div className="border-b border-[var(--line)]">
           {SEASONS.map((s) => <SeasonRow key={s.key} s={s} onReserve={() => openReserve()} />)}
         </div>
