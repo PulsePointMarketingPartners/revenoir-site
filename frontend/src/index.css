@@ -9,8 +9,8 @@
     --bone: #faf8f3;
     --stone: #d8d1c4;
     --mist: #a59d90;
-    --gold: #ee3d9c;
-    --tide: #ee3d9c;
+    --gold: #a8865c;
+    --tide: #a8865c;
     --bronze: #a8865c;
     --ivory: #f1ece2;
     --line: rgba(250, 248, 243, 0.14);
@@ -22,7 +22,7 @@
     --bone: #0b0b0b;
     --stone: #3a3631;
     --mist: #5f594f;
-    --gold: #b0136a;
+    --gold: #7d5f3c;
     --line: rgba(11, 11, 11, 0.14);
     background: var(--ivory);
     color: var(--stone);
@@ -105,7 +105,7 @@ p, li { text-wrap: pretty; }
         --card-foreground: 40 33% 97%;
         --popover: 30 4% 8%;
         --popover-foreground: 40 33% 97%;
-        --primary: 328 84% 59%;
+        --primary: 33 30% 51%;
         --primary-foreground: 0 0% 4%;
         --secondary: 30 4% 12%;
         --secondary-foreground: 40 33% 97%;
@@ -117,7 +117,7 @@ p, li { text-wrap: pretty; }
         --destructive-foreground: 0 0% 98%;
         --border: 38 30% 85% / 0.12;
         --input: 38 30% 85% / 0.16;
-        --ring: 328 84% 59%;
+        --ring: 33 30% 51%;
         --radius: 0px;
     }
 }
